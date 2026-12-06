@@ -1,22 +1,24 @@
 /*
- * personaje.js — TU MASCOTA. Este es el archivo que más vas a cambiar.
+ * personaje.js — TU MASCOTA.
  *
- * Brote es el EJEMPLO. En el taller lo reemplazas por un personaje inventado por ti:
- * tu dibujo, tu nombre y tus frases. (data-ejemplo marca el dibujo de Brote; el
- * diagnóstico la usa para saber si todavía es el de ejemplo.)
+ * Brote es el EJEMPLO. En el taller lo cambias por tu mascota: montar.html recorta tu
+ * hoja de stickers y te deja descargar este archivo con tu nombre, tu ficha, tus frases
+ * y tus caras. (data-ejemplo marca el dibujo de Brote; el diagnóstico la usa para saber
+ * si todavía es el de ejemplo.)
  *
  * Reglas para que todo funcione (las revisa diagnostico.html y `node --test`):
  *   - nombre: cómo se llama.
  *   - frases: una lista por cada momento. Al menos una frase en cada uno.
- *   - dibujo.svg: el dibujo. Para que se anime necesita partes con estas clases:
+ *   - dibujo: imágenes (las que escribe montar.html) o un SVG, como Brote.
+ *     Con imágenes, una por cara: normal (obligatoria), parpadeo, hablando, feliz,
+ *     dormida, concentrada y arrastrada (mirando a la derecha).
+ *     En un SVG, las partes con clase se animan:
  *        class="ojo"     → cada ojo (parpadea, se cierra al dormir)      OBLIGATORIO
  *        class="boca"    → la boca (se mueve cuando habla)               OBLIGATORIO
  *        class="cuerpo"  → el cuerpo (respira)                           recomendado
  *        class="mueve"   → algo que se mece: hoja, antena, cola, oreja   opcional
- *   - Caras: estados feliz, dormida, concentrada y arrastrada. Las partes específicas
- *     usan si-<estado>; las partes normales que desaparecen usan no-<estado>.
- *
- * Este personaje de ejemplo es Brote. Reemplázalo por el tuyo.
+ *   - Caras en un SVG: estados feliz, dormida, concentrada y arrastrada. Las partes de un
+ *     estado usan si-<estado>; las de la cara normal que desaparecen, no-<estado>.
  */
 const PERSONAJE = {
   nombre: "Brote",

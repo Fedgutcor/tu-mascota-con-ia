@@ -303,3 +303,12 @@ test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fu
   for (let i = 1; i < filas.length; i++) assert.equal(filas[i][0], filas[i - 1][1], `hueco o cruce en la fila ${i + 1}`);
   assert.equal(filas[filas.length - 1][1], 180);
 });
+
+test("Brote, el ejemplo, pone cara propia en los cuatro estados (la demo del bloque 0 los muestra)", (t) => {
+  const P = require("../personaje/personaje.js");
+  if (!N.esEjemplo(P)) return t.skip("ya no es Brote: tu mascota trae sus caras en imágenes");
+  for (const estado of ["feliz", "dormida", "concentrada", "arrastrada"]) {
+    assert.match(P.dibujo.svg, new RegExp(`class="[^"]*\\bsi-${estado}\\b`), `Brote no tiene cara para «${estado}»`);
+    assert.match(P.dibujo.svg, new RegExp(`class="[^"]*\\bno-${estado}\\b`), `la cara normal de Brote no se esconde en «${estado}»: quedarían dos caras encimadas`);
+  }
+});
