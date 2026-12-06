@@ -284,6 +284,7 @@
 
   // ── Hablar ────────────────────────────────────────────────────────────────
   let temporizadorBurbuja = null;
+  let temporizadorCharla = null;
   function decir(texto, opciones) {
     if (!texto) return;
     const ms = (opciones && opciones.ms) || Math.min(9000, 2500 + String(texto).length * 45);
@@ -294,6 +295,9 @@
     setTimeout(() => elemento.classList.remove("esta-hablando"), Math.min(ms, 300 + String(texto).length * 55));
     temporizadorBurbuja = setTimeout(() => burbuja.classList.remove("visible"), ms);
     emitir("dice", texto);
+    // La charla espontánea cuenta desde lo último que dijo: así no tapa una respuesta,
+    // un aviso ni el festejo del pomodoro un segundo después de decirlos.
+    programarCharla();
   }
   function frase(categoria) {
     const f = N.elegirFrase(frases[categoria], estado.ultimaFrase, Math.random);
@@ -374,7 +378,6 @@
   document.addEventListener("visibilitychange", () => !document.hidden && revisarSueno());
 
   // ── Charla espontánea ─────────────────────────────────────────────────────
-  let temporizadorCharla = null;
   function programarCharla() {
     clearTimeout(temporizadorCharla);
     const ms = N.esperaCharlaMs(estado.charla, Math.random);
