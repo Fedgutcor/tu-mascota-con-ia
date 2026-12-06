@@ -103,6 +103,35 @@
 
   const ESTADOS_DIBUJO = ["feliz", "dormida", "concentrada", "arrastrada"];
 
+  // Con imágenes (la hoja de stickers), cada estado es un sticker. Los 7 primeros
+  // de la hoja 5 × 3 van en este orden: normal, ojos cerrados, boca abierta y las
+  // cuatro caras de los estados.
+  const ESTADOS_IMAGEN = ["normal", "parpadeo", "hablando", "feliz", "dormida", "concentrada", "arrastrada"];
+
+  // Las imágenes no se superponen como las partes de un SVG: si dos estados se
+  // cruzan, se ve UN sticker. Arrastrada gana a todo; dormida, a hablar; feliz y
+  // concentrada se quedan quietas. La boca y el parpadeo animan sólo la normal
+  // (cambiar a un sticker sin gafas en medio del pomodoro se vería como un salto).
+  function imagenDelEstado(e, hay) {
+    const tiene = (k) => Boolean(hay && hay[k]);
+    if (e.arrastrada && tiene("arrastrada")) return "arrastrada";
+    if (e.dormida) return tiene("dormida") ? "dormida" : "normal";
+    if (e.feliz && tiene("feliz")) return "feliz";
+    if (e.concentrada && tiene("concentrada")) return "concentrada";
+    if (e.bocaAbierta && tiene("hablando")) return "hablando";
+    if (e.ojosCerrados && tiene("parpadeo")) return "parpadeo";
+    return "normal";
+  }
+
+  // Mientras la arrastras, mira hacia donde la llevas. El dibujo de "arrastrada"
+  // mira a la derecha; hacia la izquierda se voltea. Un temblor de menos de
+  // `umbral` píxeles (mouse o dedo) no la hace cambiar de lado.
+  function direccionArrastre(dx, actual, umbral = 4) {
+    if (dx <= -umbral) return "izquierda";
+    if (dx >= umbral) return "derecha";
+    return actual;
+  }
+
   function estadosDelDibujo(svg) {
     const usados = new Set();
     const desconocidos = [];
@@ -129,6 +158,18 @@
 
   function tieneClase(svg, clase) {
     return new RegExp(`class\\s*=\\s*["'][^"']*\\b${clase}\\b(?!-)`, "i").test(svg);
+  }
+
+  // ── ¿Qué personaje se dibuja? ─────────────────────────────────────────────
+  // El de personaje/personaje.js, salvo que siga siendo el ejemplo (Brote) y en
+  // este navegador haya una mascota montada con montar.html: entonces esa.
+  function esEjemplo(p) {
+    return Boolean(p && p.dibujo && typeof p.dibujo.svg === "string" && /data-ejemplo/.test(p.dibujo.svg));
+  }
+  function elegirPersonaje(delArchivo, montado) {
+    const montadoSirve = montado && validarPersonaje(montado).errores.length === 0;
+    if (montadoSirve && (!delArchivo || esEjemplo(delArchivo))) return { personaje: montado, origen: "navegador" };
+    return { personaje: delArchivo, origen: "archivo" };
   }
 
   function validarPersonaje(p) {
@@ -167,6 +208,15 @@
       }
     } else if (!dibujo.imagenes || typeof dibujo.imagenes.normal !== "string" || !dibujo.imagenes.normal) {
       errores.push("dibujo.imagenes necesita al menos la imagen \"normal\".");
+    } else {
+      const imagenes = dibujo.imagenes;
+      if (!imagenes.parpadeo) avisos.push('Falta la imagen "parpadeo" (ojos cerrados): funciona, pero no parpadea.');
+      if (!imagenes.hablando) avisos.push('Falta la imagen "hablando" (boca abierta): funciona, pero no mueve la boca.');
+      for (const k of Object.keys(imagenes)) {
+        if (!ESTADOS_IMAGEN.includes(k)) {
+          avisos.push(`La imagen "${k}" no es un estado: nunca se va a ver. Los estados son ${ESTADOS_IMAGEN.join(", ")}.`);
+        }
+      }
     }
     return { errores, avisos };
   }
@@ -198,6 +248,11 @@
   return {
     prepararSvg,
     ESTADOS_DIBUJO,
+    ESTADOS_IMAGEN,
+    imagenDelEstado,
+    direccionArrastre,
+    esEjemplo,
+    elegirPersonaje,
     estadosDelDibujo,
     mostrarEstado,
     crearPomodoro,

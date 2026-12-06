@@ -10,12 +10,8 @@ desde 2015. En una ventana privada se borra al cerrarla.
 
 ## Antes de empezar
 
-Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes de notas"
-```
+Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+(`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -49,9 +45,8 @@ Al terminar, dime qué archivos cambiaste y cómo pruebo que funciona.
 
 ## Si se rompe
 
-- `git restore .` deja los archivos que ya existían como estaban en tu último commit.
-  Los archivos nuevos que creó tu IA no se borran solos: bórralos a mano (y su línea en
-  `index.html`).
+- Vuelve a tu copia: borra la carpeta rota y renombra tu última copia. Con Git, pídele a
+  tu app que descarte los cambios y borra a mano los archivos nuevos que creó tu IA.
 - La solución de referencia está en `taller/soluciones/notas.js`: cópiala a `funciones/`
   y agrega su línea en `index.html`.
 

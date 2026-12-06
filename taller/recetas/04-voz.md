@@ -20,12 +20,8 @@ alta. Así se conectan las piezas sin romper nada.
 
 ## Antes de empezar
 
-Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes de voz"
-```
+Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+(`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -56,7 +52,8 @@ Al terminar, dime qué archivos cambiaste y cómo pruebo que funciona.
 
 ## Si se rompe
 
-- `git restore .` y borra a mano los archivos nuevos.
+- Vuelve a tu última copia de la carpeta (con Git, descarta los cambios y borra a mano los
+  archivos nuevos).
 - Solución de referencia: `taller/soluciones/voz.js`.
 - Si no suena nada pero no hay errores: prueba en otro navegador y mira el diagnóstico.
   Puede que tu sistema no tenga voces instaladas.

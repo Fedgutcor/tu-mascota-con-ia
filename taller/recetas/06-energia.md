@@ -16,12 +16,8 @@ funcionando mientras el aviso exista. Así crecen los programas sin enredarse.
 
 ## Antes de empezar
 
-Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes de energía"
-```
+Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+(`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -49,12 +45,13 @@ Al terminar, dime qué archivos cambiaste y cómo lo pruebo sin esperar 25 minut
 - [ ] Eliges una cara; el resumen dice "Hoy: 1 pomodoro".
 - [ ] Recargas, pulsas **📊 Hoy**: el resumen sigue ahí.
 - [ ] Eliges 😫 en otro pomodoro: la mascota te sugiere descansar.
-- [ ] Revisa en el código que `funciones/pomodoro.js` no cambió (`git diff funciones/pomodoro.js`
-      debe salir vacío).
+- [ ] `funciones/pomodoro.js` no cambió: compáralo con el de tu copia, o pregúntale a tu IA
+      qué archivos tocó.
 
 ## Si se rompe
 
-- `git restore .` y borra a mano los archivos nuevos.
+- Vuelve a tu última copia de la carpeta (con Git, descarta los cambios y borra a mano los
+  archivos nuevos).
 - Solución de referencia: `taller/soluciones/energia.js`.
 
 ## Para ir más allá

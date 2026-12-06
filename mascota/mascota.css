@@ -53,6 +53,9 @@ body {
 }
 .mascota:focus-visible { outline: 3px solid var(--acento); }
 .mascota.esta-arrastrada { cursor: grabbing; }
+/* Mientras la arrastras, mira hacia donde la llevas (el dibujo mira a la derecha). */
+.mascota.esta-arrastrada.mira-izquierda .dibujo > svg,
+.mascota.esta-arrastrada.mira-izquierda .dibujo > img { transform: scaleX(-1); }
 
 .mascota .dibujo {
   transform-origin: 50% 100%;

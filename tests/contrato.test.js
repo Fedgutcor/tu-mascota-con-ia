@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const N = require("../mascota/nucleo.js");
+const Mo = require("../mascota/montaje.js");
 
 const RAIZ = path.join(__dirname, "..");
 const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), "utf8");
@@ -176,51 +177,121 @@ test("taller/PROMPTS.md trae, tal cual, cada prompt de la guía y de las recetas
   assert.ok(total >= 4 + RECETAS_MINIMAS, `sólo encontré ${total} prompts en la guía y las recetas`);
 });
 
+const seccionDe = (hoja, id, siguiente) => hoja.split(`<a id="${id}"></a>`)[1]?.split(`<a id="${siguiente}"></a>`)[0] ?? "";
+const promptDe = (rel, marca) => bloquesTexto(leer(rel)).find((b) => b.includes(marca));
+
+// Lo que el paso 1 deja y montar.html lee. Si el prompt pide otros títulos, el lector no
+// los encuentra y la persona se queda con la mascota a medio montar.
+const CAMPOS_FICHA = ["Nombre:", "Qué es:", "Descripción visual:", "Estilo:", "Forma de ser:", "Me acompaña:"];
+const TITULOS_FRASES = ["Saludo:", "Toque:", "Ocio:", "Dormir:", "Despertar:", "Inicio del pomodoro:", "Fin del pomodoro:"];
+
+test("el prompt del paso 1 pide la FICHA y las FRASES con los títulos que lee montar.html", () => {
+  const prompt = promptDe("taller/GUIA.md", "FRASES");
+  assert.ok(prompt && prompt.includes("FICHA"), "la guía no trae el prompt del paso 1 (con FICHA y FRASES)");
+  for (const campo of CAMPOS_FICHA) assert.ok(prompt.includes(campo), `el prompt del paso 1 no pide «${campo}» en la FICHA`);
+  for (const t of TITULOS_FRASES) assert.ok(prompt.includes(t), `el prompt del paso 1 no pide el título «${t}» en las FRASES`);
+  const cubiertas = new Set();
+  for (const t of TITULOS_FRASES) {
+    const { frases } = Mo.parsearFrases(`${t}\n- Hola`);
+    const categoria = N.CATEGORIAS_FRASES.find((c) => frases[c].length);
+    assert.ok(categoria, `montar.html no entiende el título «${t}»`);
+    cubiertas.add(categoria);
+  }
+  assert.equal(cubiertas.size, N.CATEGORIAS_FRASES.length, "los títulos de las FRASES no cubren todas las categorías");
+  // Si la FICHA pide un dato que nadie preguntó, la IA lo inventa: y la mascota es de la persona.
+  const antes = prompt.slice(0, prompt.indexOf("FICHA"));
+  for (const dato of ["su nombre", "para qué me acompaña"]) {
+    assert.ok(antes.includes(dato), `la FICHA pide «${dato}», pero el prompt no lo pregunta antes`);
+  }
+});
+
+test("el ejemplo del paso 1 se monta tal cual: su FICHA y sus FRASES pasan por el lector de montar.html", () => {
+  // Los ejemplos son los bloques sin [corchetes]: el prompt también trae «Nombre:» y «Saludo:».
+  const ejemplos = bloquesTexto(seccionDe(leer("taller/PROMPTS.md"), "idea", "referencia")).filter((b) => !b.includes("["));
+  const ficha = ejemplos.find((b) => /^Nombre: /m.test(b));
+  const frases = ejemplos.find((b) => /^Saludo:/m.test(b));
+  assert.ok(ficha && frases, "el paso 1 no trae un ejemplo de FICHA y otro de FRASES");
+  const f = Mo.parsearFicha(ficha);
+  assert.ok(f.nombre, "montar.html no encuentra el nombre en la FICHA de ejemplo");
+  assert.ok(f.descripcion, "montar.html no encuentra «Qué es» en la FICHA de ejemplo");
+  assert.deepEqual(Mo.parsearFrases(frases).faltan, [], "a las FRASES de ejemplo les faltan categorías");
+});
+
+test("el paso 2 pide la imagen de referencia con la FICHA: de frente, cuerpo entero, contorno y fondo blanco", () => {
+  const prompt = bloquesTexto(seccionDe(leer("taller/PROMPTS.md"), "referencia", "hoja"))[0] || "";
+  assert.ok(prompt.includes("[pega tu FICHA"), "el prompt de la imagen de referencia no reutiliza la FICHA del paso 1");
+  for (const regla of ["de frente", "cuerpo entero", "contorno oscuro", "fondo blanco"]) {
+    assert.ok(prompt.toLowerCase().includes(regla), `al prompt de la imagen de referencia le falta «${regla}»`);
+  }
+});
+
 // Lo que vuelve recortable la hoja de stickers: sin una de estas reglas el modelo dibuja
 // tarjetas, texto o piezas sueltas, el personaje cambia entre stickers o el recorte falla.
 const REGLAS_HOJA = ["imagen de referencia", "IDÉNTICO", "5 columnas × 3 filas", "Fondo BLANCO",
-  "UNA SOLA PIEZA", "blanco hueso", "SIN TEXTO", "SIN LÍNEAS DE CUADRÍCULA", "SIN MARCOS"];
+  "UNA SOLA PIEZA", "blanco hueso", "SIN TEXTO", "SIN LÍNEAS DE CUADRÍCULA", "SIN MARCOS", "contorno oscuro"];
+// Las 7 primeras posiciones son las caras que montar.html asigna sin preguntar.
+const CLAVE_DE_CARA = { normal: "Normal", parpadeo: "ojos cerrados", hablando: "boca abierta", feliz: "Feliz",
+  dormida: "Dormida", concentrada: "Concentrada", arrastrada: "Arrastrada" };
 
-test("el prompt de ideas pregunta lo que su resumen pide y deja la descripción visual", () => {
-  const hoja = leer("taller/PROMPTS.md");
-  const seccionIdea = hoja.split('<a id="idea"></a>')[1]?.split('<a id="dibujo"></a>')[0] ?? "";
-  const [prompt] = bloquesTexto(seccionIdea);
-  assert.ok(prompt, "no encontré el prompt de la sección «Inventa tu personaje»");
-  const corte = prompt.indexOf("Al final, resume");
-  assert.ok(corte > 0, "el prompt de ideas ya no pide el resumen final");
-  // Si el resumen pide un dato que nadie preguntó, la IA lo inventa: y la mascota es de la persona.
-  const antesDelResumen = prompt.slice(0, corte);
-  for (const dato of ["su nombre", "para qué me acompaña"]) {
-    assert.ok(antesDelResumen.includes(dato), `el resumen pide «${dato}», pero el prompt no lo pregunta antes`);
-  }
-  // La descripción visual se pega igual en cada pedido de dibujo: es lo que mantiene al personaje idéntico.
-  for (const campo of ["- Forma:", "- Colores:", "- Lo que se mueve:", "- Detalle propio:", "- Estilo:"]) {
-    assert.ok(prompt.includes(campo), `al prompt de ideas le falta el campo «${campo}» de la descripción visual`);
-  }
-  for (const regla of REGLAS_HOJA) {
-    assert.ok(prompt.includes(regla), `el paso 1 no deja el prompt de la hoja de stickers con «${regla}»`);
-  }
+test("el paso 3 trae la hoja de stickers con sus reglas, la FICHA y las 7 caras en el orden de la mascota", () => {
+  const prompt = bloquesTexto(seccionDe(leer("taller/PROMPTS.md"), "hoja", "montar")).find((b) => b.includes("Usa EXACTAMENTE"));
+  assert.ok(prompt, "la sección «Su hoja de stickers» no trae su prompt");
+  for (const regla of REGLAS_HOJA) assert.ok(prompt.includes(regla), `al prompt de la hoja de stickers le falta «${regla}»`);
+  assert.ok(prompt.includes("[pega tu FICHA"), "el prompt de la hoja no reutiliza la FICHA del paso 1");
+  const lineas = prompt.split("\n");
+  N.ESTADOS_IMAGEN.forEach((estado, i) => {
+    const linea = lineas.find((l) => l.startsWith(`${i + 1}. `)) || "";
+    assert.ok(linea.includes(CLAVE_DE_CARA[estado]), `el sticker ${i + 1} tiene que ser la cara «${estado}», y dice: ${linea}`);
+  });
+  assert.match(lineas.find((l) => l.startsWith("7. ")), /DERECHA/, "arrastrada mira a la derecha: el espejo la voltea al otro lado");
 });
 
-test("el paso 2 trae el prompt de la hoja de stickers con todas sus reglas", () => {
-  const hoja = leer("taller/PROMPTS.md");
-  const seccionDibujo = hoja.split('<a id="dibujo"></a>')[1]?.split('<a id="frases"></a>')[0] ?? "";
-  const prompt = bloquesTexto(seccionDibujo).find((b) => b.includes("Usa EXACTAMENTE"));
-  assert.ok(prompt, "la sección «Su dibujo» no trae el prompt de la hoja de stickers");
-  for (const regla of REGLAS_HOJA) {
-    assert.ok(prompt.includes(regla), `al prompt de la hoja de stickers del paso 2 le falta «${regla}»`);
-  }
+test("montar.html propone las caras en el mismo orden que el prompt de la hoja", () => {
+  const orden = [...leer("mascota/montar.js").matchAll(/^\s+\["(\w+)", "/gm)].map((m) => m[1]);
+  assert.deepEqual(orden, N.ESTADOS_IMAGEN);
 });
 
-test("el paso 2 muestra hojas de stickers de ejemplo, y cada imagen de la hoja de prompts existe", () => {
+test("el paso 3 muestra hojas de stickers de ejemplo, y cada imagen de la hoja de prompts existe", () => {
   const hoja = leer("taller/PROMPTS.md");
   const imagenesDe = (md) => [...md.matchAll(/!\[[^\]]+\]\(([^)\s]+)\)/g)].map((m) => m[1]);
   for (const rel of imagenesDe(hoja)) {
     assert.ok(fs.existsSync(path.join(RAIZ, "taller", rel)), `taller/PROMPTS.md muestra ${rel}, que no existe`);
   }
-  const seccionDibujo = hoja.split('<a id="dibujo"></a>')[1]?.split('<a id="frases"></a>')[0] ?? "";
   // Un ejemplo real enseña qué revisar en la hoja; con dos se ve que el prompt funciona en más de una IA.
-  assert.ok(imagenesDe(seccionDibujo).length >= 2, "el paso 2 no muestra al menos dos hojas de stickers de ejemplo");
+  assert.ok(imagenesDe(seccionDe(hoja, "hoja", "montar")).length >= 2, "el paso 3 no muestra al menos dos hojas de stickers de ejemplo");
+});
+
+const PAGINA = "https://fedgutcor.github.io/tu-mascota-con-ia/";
+
+test("la guía abre montar.html e index.html por su dirección publicada", () => {
+  const guia = leer("taller/GUIA.md");
+  // Desde github.com, un enlace relativo a un .html abre su código, no la página.
+  assert.ok(guia.includes(`${PAGINA}montar.html`), "la guía no enlaza montar.html por su dirección publicada");
+  assert.doesNotMatch(guia, /\]\((\.\.\/)?(montar|index)\.html\)/, "la guía enlaza un .html con un enlace relativo");
+  assert.ok(fs.existsSync(path.join(RAIZ, ".nojekyll")), "sin .nojekyll, GitHub Pages pasa los .md por Jekyll");
+});
+
+test("el camino del estudiante no pide comandos de git (Git es opcional y va en su recuadro)", () => {
+  const fuentes = ["taller/GUIA.md", "taller/PROMPTS.md", "taller/INSTALACION.md", "README.md", ...listar("taller/recetas", ".md").filter((f) => /^\d\d-/.test(f)).map((f) => `taller/recetas/${f}`)];
+  for (const rel of fuentes) {
+    const texto = leer(rel).replace(/<details>[\s\S]*?<\/details>/g, "");
+    assert.doesNotMatch(texto, /\bgit (add|commit|restore|diff|clone|init|push)\b/, `${rel} pide un comando de git fuera del recuadro opcional`);
+  }
+});
+
+test("el chat con Groq dice lo mismo en la guía y en los prompts: 18 años, y a un menor, una demostración", () => {
+  // Groq exige 18 años para usar su servicio: un menor con la clave del profe también lo
+  // usa, y esa clave quedaría guardada en su navegador. Por eso, a un menor, sólo una demostración.
+  const guia = leer("taller/GUIA.md");
+  const textos = {
+    "taller/GUIA.md": guia.slice(guia.indexOf("Que converse"), guia.indexOf("## 9 ·")),
+    "taller/PROMPTS.md": seccionDe(leer("taller/PROMPTS.md"), "conversar", "rescate"),
+  };
+  for (const [rel, bloque] of Object.entries(textos)) {
+    assert.match(bloque, /18 años/, `${rel} no dice que Groq pide 18 años`);
+    assert.match(bloque, /menor de 18[^.]*demostraci/, `${rel} no dice que a un menor le toca una demostración`);
+    assert.doesNotMatch(bloque, /te da una|te presta|su clave para/, `${rel} le ofrece a un menor la clave de otra persona`);
+  }
 });
 
 test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fuente)", (t) => {

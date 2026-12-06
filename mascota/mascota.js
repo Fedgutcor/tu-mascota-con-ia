@@ -19,12 +19,12 @@
  *   Mascota.en("evento", fn) / emitir("evento", d)  eventos entre funciones
  *       eventos de la mascota: "dice", "toque", "duerme", "despierta"
  *   Mascota.elemento                                el <div> de la mascota
+ *   Mascota.personaje / Mascota.origen              el personaje dibujado y de dónde vino ("archivo" o "navegador")
  */
 (function () {
   "use strict";
 
   const N = window.Nucleo;
-  const P = typeof PERSONAJE !== "undefined" ? PERSONAJE : null;
   const PREFIJO = "mascota:";
 
   const escenario = document.getElementById("escenario");
@@ -49,6 +49,12 @@
       return false; // modo privado o memoria llena: la mascota sigue, sin recordar
     }
   }
+
+  // ── ¿Qué personaje? ───────────────────────────────────────────────────────
+  // El de personaje/personaje.js; si todavía es el ejemplo y en este navegador
+  // montaste tu mascota con montar.html, la tuya.
+  const eleccion = N.elegirPersonaje(typeof PERSONAJE !== "undefined" ? PERSONAJE : null, leer("personaje-montado", null));
+  const P = eleccion.personaje;
 
   // ── Avisos para ti (errores visibles sin abrir la consola) ────────────────
   const mensajesAviso = [];
@@ -127,10 +133,57 @@
     icono.href = imagenes.normal;
   }
 
+  // Con imágenes, cada estado es un sticker (nucleo.js decide cuál cuando dos se
+  // cruzan). La clase del elemento cambia → cambia la imagen. Parpadea y mueve la
+  // boca cambiando un instante a "parpadeo" y "hablando", salvo que tu sistema
+  // pida menos movimiento.
+  const vivo = { ojosCerrados: false, bocaAbierta: false };
+  const menosMovimiento = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   function cambiarImagen() {
     if (!img) return;
-    const clave = estado.dormida ? "dormida" : elemento.classList.contains("esta-feliz") ? "feliz" : "normal";
-    img.src = imagenes[clave] || imagenes.normal;
+    const c = elemento.classList;
+    const clave = N.imagenDelEstado(
+      {
+        arrastrada: c.contains("esta-arrastrada"),
+        dormida: c.contains("esta-dormida"),
+        feliz: c.contains("esta-feliz"),
+        concentrada: c.contains("esta-concentrada"),
+        bocaAbierta: vivo.bocaAbierta,
+        ojosCerrados: vivo.ojosCerrados,
+      },
+      imagenes
+    );
+    const ruta = imagenes[clave] || imagenes.normal;
+    if (img.getAttribute("src") !== ruta) img.src = ruta;
+  }
+  if (img) {
+    let boca = null;
+    new MutationObserver(() => {
+      const hablando = elemento.classList.contains("esta-hablando");
+      if (hablando && !boca && imagenes.hablando && !menosMovimiento) {
+        boca = setInterval(() => {
+          vivo.bocaAbierta = !vivo.bocaAbierta;
+          cambiarImagen();
+        }, 170);
+      } else if (!hablando && boca) {
+        clearInterval(boca);
+        boca = null;
+        vivo.bocaAbierta = false;
+      }
+      cambiarImagen();
+    }).observe(elemento, { attributes: true, attributeFilter: ["class"] });
+    if (imagenes.parpadeo && !menosMovimiento) {
+      const parpadear = () => {
+        vivo.ojosCerrados = true;
+        cambiarImagen();
+        setTimeout(() => {
+          vivo.ojosCerrados = false;
+          cambiarImagen();
+          setTimeout(parpadear, 2500 + Math.random() * 3500);
+        }, 140);
+      };
+      setTimeout(parpadear, 2000 + Math.random() * 2000);
+    }
   }
 
   // ── Estado ────────────────────────────────────────────────────────────────
@@ -188,13 +241,17 @@
     if (e.button !== 0) return;
     registrarActividad();
     const r = elemento.getBoundingClientRect();
-    arrastre = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, movio: false };
+    arrastre = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, movio: false, ancla: e.clientX };
     elemento.setPointerCapture(e.pointerId);
   });
   elemento.addEventListener("pointermove", (e) => {
     if (!arrastre || e.pointerId !== arrastre.id || estado.flotando) return;
     if (!arrastre.movio && Math.hypot(e.clientX - arrastre.x0, e.clientY - arrastre.y0) < 5) return;
     arrastre.movio = true;
+    // Mira hacia donde la llevas: el dibujo de arrastrada mira a la derecha.
+    const lado = N.direccionArrastre(e.clientX - arrastre.ancla, elemento.classList.contains("mira-izquierda") ? "izquierda" : "derecha");
+    if (Math.abs(e.clientX - arrastre.ancla) >= 4) arrastre.ancla = e.clientX;
+    elemento.classList.toggle("mira-izquierda", lado === "izquierda");
     elemento.classList.add("esta-arrastrada");
     colocar(e.clientX - arrastre.dx, e.clientY - arrastre.dy);
   });
@@ -441,6 +498,10 @@
 
   const Mascota = {
     nombre,
+    // El personaje que se dibujó (puede ser el montado en este navegador, no el de
+    // personaje.js) y de dónde vino: "archivo" o "navegador".
+    personaje: P,
+    origen: eleccion.origen,
     elemento,
     agregarFuncion,
     decir,

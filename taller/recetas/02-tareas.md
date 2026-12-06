@@ -10,12 +10,8 @@ En una ventana privada se borran al cerrarla.
 
 ## Antes de empezar
 
-Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes de tareas"
-```
+Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+(`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -49,7 +45,8 @@ Al terminar, dime qué archivos cambiaste y cómo pruebo que funciona.
 
 ## Si se rompe
 
-- `git restore .` y borra a mano los archivos nuevos (y su línea en `index.html`).
+- Vuelve a tu última copia de la carpeta (con Git, descarta los cambios y borra a mano los
+  archivos nuevos y su línea en `index.html`).
 - Solución de referencia: `taller/soluciones/tareas.js`.
 
 ## Para ir más allá

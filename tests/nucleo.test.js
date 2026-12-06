@@ -231,3 +231,84 @@ test("validarPersonaje avisa (sin bloquear) cada expresión con un estado que no
   assert.match(avisos, /no-dormido/);
   assert.match(avisos, /feliz, dormida, concentrada, arrastrada/);
 });
+
+// ── Mascota de imágenes (hoja de stickers) ──────────────────────────────────
+// Las imágenes no se superponen como las partes de un SVG: cuando dos estados se
+// cruzan se ve UN sticker. El orden está en imagenDelEstado y se prueba aquí.
+
+const TODAS = Object.fromEntries(N.ESTADOS_IMAGEN.map((e) => [e, `${e}.png`]));
+
+test("imagenDelEstado: sin nada especial se ve la normal", () => {
+  assert.equal(N.imagenDelEstado({}, TODAS), "normal");
+});
+
+test("imagenDelEstado: arrastrada gana a todo, también si está feliz o dormida", () => {
+  assert.equal(N.imagenDelEstado({ arrastrada: true, feliz: true }, TODAS), "arrastrada");
+  assert.equal(N.imagenDelEstado({ arrastrada: true, dormida: true }, TODAS), "arrastrada");
+});
+
+test("imagenDelEstado: dormida gana a hablar (dice 'Zzz' con los ojos cerrados)", () => {
+  assert.equal(N.imagenDelEstado({ dormida: true, bocaAbierta: true }, TODAS), "dormida");
+});
+
+test("imagenDelEstado: feliz gana a hablar, y concentrada se queda quieta mientras habla", () => {
+  assert.equal(N.imagenDelEstado({ feliz: true, bocaAbierta: true }, TODAS), "feliz");
+  assert.equal(N.imagenDelEstado({ concentrada: true, bocaAbierta: true }, TODAS), "concentrada");
+  assert.equal(N.imagenDelEstado({ concentrada: true, ojosCerrados: true }, TODAS), "concentrada");
+});
+
+test("imagenDelEstado: la boca y el parpadeo sólo animan la cara normal", () => {
+  assert.equal(N.imagenDelEstado({ bocaAbierta: true }, TODAS), "hablando");
+  assert.equal(N.imagenDelEstado({ ojosCerrados: true }, TODAS), "parpadeo");
+  assert.equal(N.imagenDelEstado({ bocaAbierta: true, ojosCerrados: true }, TODAS), "hablando");
+});
+
+test("imagenDelEstado: si falta el sticker de un estado, se ve la normal", () => {
+  assert.equal(N.imagenDelEstado({ feliz: true, ojosCerrados: true }, { normal: "n.png" }), "normal");
+  assert.equal(N.imagenDelEstado({ dormida: true }, { normal: "n.png" }), "normal");
+});
+
+test("direccionArrastre: mira hacia donde la llevas y un temblor chico no la voltea", () => {
+  assert.equal(N.direccionArrastre(-10, "derecha"), "izquierda");
+  assert.equal(N.direccionArrastre(10, "izquierda"), "derecha");
+  assert.equal(N.direccionArrastre(2, "izquierda"), "izquierda");
+  assert.equal(N.direccionArrastre(-2, "derecha"), "derecha");
+});
+
+const MONTADA = {
+  nombre: "Guisante",
+  frases: Object.fromEntries(N.CATEGORIAS_FRASES.map((c) => [c, ["Hola"]])),
+  dibujo: { imagenes: { normal: "data:image/png;base64,AAAA" } },
+};
+const BROTE = require("../personaje/personaje.js");
+
+test("elegirPersonaje: la mascota montada en este navegador reemplaza al ejemplo", () => {
+  const { personaje, origen } = N.elegirPersonaje(BROTE, MONTADA);
+  assert.equal(personaje.nombre, "Guisante");
+  assert.equal(origen, "navegador");
+});
+
+test("elegirPersonaje: un personaje.js propio manda sobre lo montado en el navegador", () => {
+  const propio = { ...MONTADA, nombre: "Otra" };
+  const { personaje, origen } = N.elegirPersonaje(propio, MONTADA);
+  assert.equal(personaje.nombre, "Otra");
+  assert.equal(origen, "archivo");
+});
+
+test("elegirPersonaje: lo montado con errores no reemplaza a nadie", () => {
+  const { personaje } = N.elegirPersonaje(BROTE, { nombre: "Rota" });
+  assert.equal(personaje, BROTE);
+});
+
+test("validarPersonaje con imágenes: avisa si no parpadea o no mueve la boca, y si un estado no existe", () => {
+  const { errores, avisos } = N.validarPersonaje({ ...MONTADA, dibujo: { imagenes: { normal: "n.png", dormido: "d.png" } } });
+  assert.deepEqual(errores, []);
+  assert.ok(avisos.some((a) => a.includes("parpadeo")), avisos.join(" · "));
+  assert.ok(avisos.some((a) => a.includes("hablando")), avisos.join(" · "));
+  assert.ok(avisos.some((a) => a.includes("dormido")), avisos.join(" · "));
+});
+
+test("validarPersonaje con las 7 caras de la hoja: sin errores ni avisos", () => {
+  const p = { ...MONTADA, dibujo: { imagenes: TODAS } };
+  assert.deepEqual(N.validarPersonaje(p), { errores: [], avisos: [] });
+});

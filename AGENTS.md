@@ -11,16 +11,19 @@ instalar nada y sin paso de compilación. Se abre con doble clic en `index.html`
 
 ```
 index.html              la página: carga personaje → núcleo → mascota → funciones
-personaje/personaje.js  el personaje de la persona (nombre, frases, dibujo SVG)
+personaje/personaje.js  el personaje de la persona (nombre, ficha, frases e imágenes)
 mascota/nucleo.js       lógica pura con pruebas (tests/nucleo.test.js)
 mascota/mascota.js      dibujo, arrastre, burbuja, sueño y la API window.Mascota
 mascota/mascota.css     aspecto y animaciones
 funciones/*.js          una función por archivo (pomodoro.js es el ejemplo)
+funciones/conversar.js  el chat con la IA de Groq (la única que usa una clave)
+montar.html             recorta la hoja de stickers y monta el personaje
+mascota/montaje.js      lógica pura del recorte y del montaje (tests/montaje.test.js)
 diagnostico.html        revisa el personaje y lo que puede el navegador
 pruebas.html            corre las pruebas de pruebas/ en el navegador (doble clic)
 pruebas/probador.js     el probador: prueba(), igual(), verdadero(), reglasDe()
 pruebas/*.prueba.js     una prueba por función (ejemplo.prueba.js es el ejemplo)
-MI-MASCOTA.md           la ficha de la mascota, que llena la persona
+MI-MASCOTA.md           quién es la mascota y qué sabe hacer; lo llena la persona
 taller/recetas/         ideas de funciones para el taller
 taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 ```
@@ -31,7 +34,9 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 2. **Tiene que funcionar con doble clic** (`file://`). Por eso:
    - nada de `<script type="module">`, `import` ni `export`;
    - nada de `fetch` a archivos locales: los datos van en archivos `.js`, no `.json`;
-   - `fetch` sólo a APIs públicas por `https` que no pidan clave.
+   - `fetch` sólo a APIs públicas por `https` que no pidan clave. La única excepción es
+     `funciones/conversar.js` (Groq): la clave la pega la persona en la página y vive sólo
+     en su navegador. No agregues otra API con clave sin que la persona lo pida.
 3. **Una función nueva = un archivo nuevo** en `funciones/<nombre>.js`, registrado con
    `Mascota.agregarFuncion({ nombre, iniciar(M) { ... } })`, y su línea
    `<script src="funciones/<nombre>.js"></script>` en `index.html`, después de las demás
@@ -54,7 +59,8 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
    Eventos que ya existen: `dice` (texto), `toque`, `duerme`, `despierta`,
    `pomodoro:inicio`, `pomodoro:fin` (`{ minutos }`).
 6. **Lo que escribe la persona se muestra con `textContent`, nunca con `innerHTML`.**
-7. **Sin claves ni secretos en el código.** Esta página se puede publicar.
+7. **Sin claves ni secretos en el código.** Esta página se puede publicar. La clave de
+   Groq no va en ningún archivo: la escribe la persona en el panel de conversar.
 8. **Respeta a quien la usa:** nada de sonidos, ventanas ni pedidos de permiso sin un
    clic suyo; los avisos van en la burbuja; la charla y el silencio ya los controla la
    persona.
@@ -82,19 +88,25 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 - **El personaje lo inventa la persona.** No dibujes ni copies personajes con dueño (de
   series, juegos, películas, marcas o mascotas de instituciones), aunque te los pidan con
   otro nombre: explica por qué y propón uno original inspirado en lo que le gusta.
-- Brote es el ejemplo: su dibujo lleva `data-ejemplo`. El dibujo nuevo no lo lleva.
-- Un objeto `PERSONAJE` con `nombre`, `descripcion`, `frases` y `dibujo`.
+- **Lo escribe `montar.html`**, a partir de la hoja de stickers de la persona. Para cambiar
+  sus caras, la persona monta otra hoja: no las dibujes tú.
+- Un objeto `PERSONAJE` con `nombre`, `descripcion`, `personalidad` (su ficha, la usa
+  conversar), `frases` y `dibujo`.
 - `frases` tiene estas categorías, cada una con al menos una frase corta:
   `saludo`, `toque`, `ocio`, `dormir`, `despertar`, `pomodoroInicio`, `pomodoroFin`.
-- `dibujo.svg` es un SVG con `viewBox="0 0 200 200"`, sin `width`/`height`, sin
-  `<script>` ni texto. Partes con clase:
-  `class="ojo"` en cada ojo (obligatorio), `class="boca"` (obligatorio),
-  `class="cuerpo"` (respira), `class="mueve"` (algo que se mece: cola, antena, hoja).
-- **Caras** (opcional): una parte con `class="si-feliz"` sólo se ve cuando está feliz; con
-  `class="no-feliz"` se esconde en ese momento (se suma a las otras clases:
-  `class="ojo no-feliz"`). Los estados son exactamente `feliz`, `dormida`, `concentrada`
-  y `arrastrada`; otro nombre (`si-dormido`) nunca se ve. Lo que va encima va después en
-  el SVG.
+- `dibujo.imagenes` trae una imagen por cara, con estos nombres exactos: `normal`
+  (obligatoria), `parpadeo`, `hablando`, `feliz`, `dormida`, `concentrada` y `arrastrada`
+  (mirando a la derecha: al arrastrarla hacia la izquierda, la página la voltea).
+- **No leas, no pegues ni reescribas el bloque de imágenes** (`PERSONAJE.dibujo`, al final
+  del archivo): son los stickers convertidos en texto, ocupan mucho y no hay nada que
+  cambiar ahí. Si hace falta cambiar el nombre, la ficha o las frases, edita sólo el JSON
+  de arriba.
+- Brote, el ejemplo, usa un dibujo SVG (`dibujo.svg`, con `data-ejemplo`) en vez de
+  imágenes. Si la persona quiere un personaje en SVG: `viewBox="0 0 200 200"`, sin
+  `width`/`height`, sin `<script>` ni texto; `class="ojo"` en cada ojo y `class="boca"`
+  (obligatorios), `class="cuerpo"` (respira), `class="mueve"` (algo que se mece), y caras
+  con `class="si-feliz"` / `class="no-feliz"` (estados `feliz`, `dormida`, `concentrada`,
+  `arrastrada`).
 - La última línea se queda: `if (typeof module !== "undefined") module.exports = PERSONAJE;`
 
 ## Antes de decir "listo"
@@ -109,7 +121,7 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 ## Cómo trabajar
 
 - Una función a la vez, con cambios chicos.
-- Recuerda a la persona guardar un punto de rescate antes y después:
-  `git add -A` y después `git commit -m "..."`, en dos comandos (en la terminal de
-  Windows, PowerShell 5, `&&` no funciona).
+- Recuerda a la persona guardar un punto de rescate antes y después: copiar la carpeta
+  entera (`mascota-copia-1`, `-2`...) o, si usa Git, un commit. Si se lo pides en la
+  terminal de Windows (PowerShell 5), un comando por línea: `&&` no funciona.
 - La persona dirige: si una decisión cambia el rumbo, pregunta.

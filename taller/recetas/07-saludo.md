@@ -21,12 +21,8 @@ son dos pedidos y van en este orden. Además, la regla vive aparte, en `reglas`,
 1. Abre `pruebas.html` con doble clic: las pruebas del ejemplo salen en verde.
 2. Rómpela a propósito: en `pruebas/ejemplo.prueba.js` cambia `"01:30"` por `"01:31"` y
    recarga. Sale roja y dice qué esperaba y qué obtuvo. Devuélvela como estaba.
-3. Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes del saludo"
-```
+3. Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+   (`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -50,7 +46,7 @@ Lee AGENTS.md. Quiero que mi mascota salude según la hora, pero primero quiero 
 
 Recarga `pruebas.html`: las pruebas nuevas tienen que salir **rojas** ("No encontré la
 función «saludo»"). Si salen verdes sin que exista el código, la prueba no prueba nada:
-díselo a tu IA. Guarda un punto de rescate.
+díselo a tu IA. Guarda un punto de rescate (otra copia de la carpeta).
 
 **Pedido 2 · El código**
 
@@ -72,7 +68,7 @@ Al terminar, dime qué archivos cambiaste.
 - [ ] Después del pedido 1, las pruebas del saludo salían rojas.
 - [ ] Ahora `pruebas.html` sale toda verde, y en "Archivos de pruebas cargados" aparece
       `saludo.prueba.js`.
-- [ ] La prueba no cambió con el pedido 2: `git diff pruebas/` no muestra nada.
+- [ ] La prueba no cambió con el pedido 2: `pruebas/saludo.prueba.js` es igual al de tu copia.
 - [ ] Recargas `index.html` y te saluda según la hora de tu computador.
 - [ ] **Rómpela a propósito:** en `funciones/saludo.js` cambia el `12` por `13` y recarga
       `pruebas.html`. Al menos una prueba se pone roja. Si ninguna cambia, a la prueba le
@@ -80,8 +76,8 @@ Al terminar, dime qué archivos cambiaste.
 
 ## Si se rompe
 
-- Tu IA "arregló" la prueba para que pasara: `git restore pruebas/` y pídele de nuevo,
-  recordándole "no cambies la prueba".
+- Tu IA "arregló" la prueba para que pasara: trae la prueba de tu copia y pídele de
+  nuevo, recordándole "no cambies la prueba".
 - Después del pedido 2 sigue diciendo "No encontré la función «saludo»": falta el
   `<script src="funciones/saludo.js">` en `pruebas.html`, o quedó después de las pruebas.
 - "Identifier ... has already been declared": dos archivos de pruebas declaran la misma

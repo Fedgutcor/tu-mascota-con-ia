@@ -1,11 +1,11 @@
 # Antes de llegar al taller
 
-Son unos 15 minutos y se hacen **en casa**: el taller dura 3 horas y no queremos gastarlas
-instalando. Al final de esta página hay una comprobación: si sale bien, estás listo.
+Son unos 10 minutos y se hacen **en casa**: el taller dura 3 horas y no queremos gastarlas
+creando cuentas. Al final de esta página hay una comprobación: si sale bien, estás listo.
 
 ## Lo que necesitas
 
-### 1. Un navegador actualizado (obligatorio)
+### 1. Un navegador actualizado
 
 | Navegador | ¿Sirve? |
 |---|---|
@@ -16,93 +16,75 @@ instalando. Al final de esta página hay una comprobación: si sale bien, estás
 Para ver tu versión: menú del navegador → Ayuda → Acerca de. Si te ofrece actualizar,
 hazlo.
 
-### 2. Tu asistente de IA (obligatorio)
+### 2. Una cuenta de GitHub
 
-Con tu cuenta abierta y funcionando. Sirve cualquiera:
+Es gratis: [github.com/signup](https://github.com/signup). GitHub guarda proyectos en
+internet y los puede publicar como página web. Con tu cuenta haces tu propia copia de la
+mascota y, al final del taller, la publicas para compartirla.
 
-- **En un chat**: ChatGPT, Claude, Gemini, Copilot. Copias y pegas.
-- **Dentro de tu editor**: GitHub Copilot, Cursor, Claude Code, Codex, Gemini CLI. Lee y
-  edita el proyecto directamente.
+### 3. Una IA que haga imágenes
 
-Un plan gratuito también sirve. No hace falta ninguna clave de API.
+ChatGPT o Gemini, con tu cuenta abierta. Con ella inventas tu mascota, haces su imagen de
+referencia y su hoja de stickers. Pruébala en casa: pídele cualquier imagen y comprueba
+que te la entrega.
 
-### 3. Un editor de código (obligatorio)
+### 4. Para darle funciones (bloques 5 a 7)
 
-[Visual Studio Code](https://code.visualstudio.com/) es gratuito y funciona en Windows,
-macOS y Linux. Si ya usas otro, sirve.
+Es más práctico con una **app de IA de escritorio que abre tu carpeta** y cambia los
+archivos ella misma, por ejemplo la app de escritorio de Claude en su pestaña **Code**
+(Claude Code, que pide un plan pago), u otra que use tu curso. Si no tienes ninguna, sirve
+un chat del navegador (ChatGPT, Gemini, Claude o Copilot): copias y pegas, y para eso
+conviene un editor de código como [Visual Studio Code](https://code.visualstudio.com/)
+(gratis, en Windows, macOS y Linux).
 
-### 4. Git (muy recomendado)
+<details>
+<summary>Git: qué es y si lo necesitas</summary>
 
-Git guarda **puntos de rescate**: si tu IA rompe algo, vuelves al último que funcionaba en
-un segundo.
+**Qué es:** Git guarda la historia de tu proyecto. Cada vez que algo funciona guardas un
+punto, y si tu IA rompe algo vuelves a ese punto en un segundo. Muchas apps de IA lo usan
+para mostrarte qué cambiaron.
 
-- **Windows**: instala [Git for Windows](https://git-scm.com/download/win) con las
+**¿Lo necesitas?** No para el taller: tu punto de rescate puede ser copiar la carpeta
+entera (`mascota-copia-1`, `mascota-copia-2`...). Instálalo si tu app de IA te lo pide.
+
+**Instalarlo (5 minutos):**
+
+- **Windows**: instala [Git for Windows](https://git-scm.com/downloads/win) con las
   opciones que trae por defecto.
 - **macOS**: abre Terminal y escribe `git --version`. Si no lo tienes, macOS te ofrece
   instalar las "herramientas de línea de comandos": acepta.
 - **Linux**: `sudo apt install git` (Debian, Ubuntu, Mint) o el gestor de tu distribución.
 
-Una sola vez, dile a git quién eres:
+Una sola vez, dile a Git quién eres:
 
 ```bash
 git config --global user.name "Tu nombre"
 git config --global user.email "tu@correo.com"
 ```
 
-¿No quieres instalar git? Descarga el ZIP del proyecto. Para tener puntos de rescate,
-copia la carpeta entera antes de cada cambio grande (`mascota-copia-1`, `mascota-copia-2`...).
+</details>
 
-### 5. Una cuenta de GitHub (recomendada)
-
-Es gratis ([github.com/signup](https://github.com/signup)). Con ella creas tu propia copia
-del proyecto y, si quieres, la publicas al final del taller.
-
-## Descarga el proyecto
+## Tu copia del proyecto
 
 El proyecto es una plantilla de GitHub: <https://github.com/Fedgutcor/tu-mascota-con-ia>
 
-**Con cuenta de GitHub (recomendado):**
-
 1. En esa página pulsa **Use this template → Create a new repository**.
-2. Ponle un nombre (por ejemplo `mi-mascota`). Déjalo **público** si quieres publicar tu
-   mascota al final (con una cuenta gratuita, GitHub Pages sólo publica repositorios
-   públicos).
-3. En tu repositorio nuevo, botón verde **Code** → copia la dirección HTTPS, y clónalo:
-
-   ```bash
-   git clone <la dirección de tu repositorio>
-   cd <la carpeta que se creó>
-   ```
-
-**Sin cuenta de GitHub:** en la página de la plantilla, **Code → Download ZIP**, y
-descomprímelo.
+2. Ponle un nombre (por ejemplo `mi-mascota`) y déjalo **público**: con una cuenta
+   gratuita, GitHub Pages sólo publica repositorios públicos.
+3. Para tenerla en tu computador: en tu copia, **Code → Download ZIP**, y descomprímelo.
 
 ## Comprobación final (2 minutos)
 
-1. Abre la carpeta del proyecto en tu editor.
-2. Abre **`index.html` con doble clic** (desde el explorador de archivos). Debe aparecer
-   Brote, una plantita verde que te saluda (es el ejemplo: en el taller crearás tu propio
-   personaje). Tócala; arrástrala.
-3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅. La fila **"¿Es tu
-   personaje?"** sale ⚠️ porque todavía es Brote: es normal, eso lo haces en el taller.
-4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
-5. Abre **`pruebas.html`** con doble clic: arriba debe decir ✅ y cuántas pruebas pasan.
-6. Tu primer punto de rescate:
-   - **Si clonaste con git**: ya lo tienes. Tu repositorio empieza con un commit
-     ("Initial commit" si lo creaste desde la plantilla). Comprueba que git funciona con
-     `git status`: debe decir que no hay nada para hacer commit
-     (`nothing to commit, working tree clean`, o en español `nada para hacer commit, el
-     árbol de trabajo está limpio`).
-   - **Si bajaste el ZIP y tienes git**: abre una terminal en la carpeta del proyecto y
-     escribe, uno por línea:
-
-     ```bash
-     git init
-     git add -A
-     git commit -m "arranque"
-     ```
-
-   - **Sin git**: copia la carpeta entera y llámala `mascota-copia-1`.
+1. Abre <https://fedgutcor.github.io/tu-mascota-con-ia/>. Debe aparecer Brote, una
+   plantita verde que te saluda (es el ejemplo: en el taller la cambias por tu mascota).
+   Tócala; arrástrala.
+2. Abre <https://fedgutcor.github.io/tu-mascota-con-ia/diagnostico.html>. Mira que
+   **"Tu personaje"** salga ✅. La fila **"¿Es tu personaje?"** sale ⚠️ porque todavía es
+   Brote: es normal, eso lo haces en el taller. Si algo sale ❌, copia el **resumen** del
+   final de esa página y tráelo al taller.
+3. En la carpeta que descomprimiste, abre **`index.html` con doble clic** (desde el
+   explorador de archivos): aparece Brote igual. Abre también **`pruebas.html`**: arriba
+   debe decir ✅ y cuántas pruebas pasan.
 
 Listo. Nos vemos en el taller.
 
@@ -123,16 +105,18 @@ proyecto:
 
 Si el puerto 8000 está ocupado, usa otro número (8001, 8080...).
 
-## Publicar tu mascota (opcional, para compartirla)
+## Publicar tu mascota
 
 Con [GitHub Pages](https://docs.github.com/es/pages) tu mascota queda en internet con una
-dirección para compartir:
+dirección para compartir. Todo se hace en la página de tu copia, sin instalar nada:
 
-1. Sube tus cambios a tu repositorio (`git push`). Si creaste el tuyo desde la plantilla,
-   ya lo tienes; si no, crea uno **tuyo** en GitHub y súbelo. Con una cuenta gratuita
-   tiene que ser **público**, así que revisa que no haya nada privado (la regla 7 de
-   `AGENTS.md` ya prohíbe claves en el código).
-2. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**,
-   rama `main`, carpeta `/ (root)`. Guarda.
+1. Entra a la carpeta `personaje`, pulsa **Add file → Upload files**, sube el
+   `personaje.js` que descargaste de `montar.html` y pulsa **Commit changes**. Si le
+   hiciste funciones, súbelas igual a `funciones/`, junto con tu `index.html`.
+2. **Settings → Pages → Build and deployment → Deploy from a branch**, rama `main`,
+   carpeta `/ (root)`. Guarda.
 3. La dirección aparece en esa misma página. Según GitHub, cada cambio puede tardar
    **hasta 10 minutos** en publicarse.
+
+Lo que subes queda público: nunca subas tu clave de Groq ni datos personales (la regla 7
+de `AGENTS.md` ya prohíbe claves en el código).

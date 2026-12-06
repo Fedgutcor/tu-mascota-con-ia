@@ -1,161 +1,170 @@
 # Prompts del taller · Tu mascota con IA
 
-Copia cada prompt, completa lo que va `[entre corchetes]` y pégaselo a tu IA. En GitHub,
-cada bloque tiene un botón para copiarlo, arriba a la derecha. Tu IA construye; **tú
-diriges y compruebas**. El paso a paso completo está en [GUIA.md](GUIA.md).
+Copia cada prompt, cambia lo que va `[entre corchetes]` (borra también los corchetes) y
+pégaselo a tu IA. En GitHub, cada bloque tiene un botón para copiarlo, arriba a la derecha.
+Cada paso **reutiliza** lo que te dejó el anterior. El paso a paso completo está en
+[GUIA.md](GUIA.md); tu mascota vive en <https://fedgutcor.github.io/tu-mascota-con-ia/>.
 
 **Tres reglas:**
 
-1. **Punto de rescate antes de cada pedido**, dos comandos, uno por línea:
-
-   ```bash
-   git add -A
-   git commit -m "funciona: [lo que ya tienes]"
-   ```
-
-2. **«Listo» no es prueba.** Comprueba con la lista de cada paso. Si la lista no pasa,
-   no está listo.
-3. **Si se rompe, vuelve atrás:** `git restore .` y pide de nuevo.
+1. **Guarda lo que te deja cada paso** en tu nota «Mi mascota»: el paso siguiente lo reutiliza.
+2. **«Listo» no es prueba.** Comprueba con la lista de cada paso. Si la lista no pasa, no está listo.
+3. **Punto de rescate antes de cada pedido de código** (bloques 5 a 7): copia la carpeta de tu mascota. Si algo se rompe, vuelve a la copia en vez de pelear 20 minutos con el cambio roto.
 
 | | |
 |---|---|
-| [0 · Si tu IA es un chat](#chat) | [1 · Inventa tu personaje](#idea) |
-| [2 · Su dibujo](#dibujo) | [3 · Sus frases](#frases) |
-| [4 · Júntalo](#juntar) | [5 · Sus caras](#caras) |
-| [6 · Dos funciones útiles](#funciones) | [7 · La prueba primero](#prueba) |
-| [8 · Su ficha](#ficha) | [9 · Cuando algo sale mal](#rescate) |
-| [10 · Muestra y cierre](#cierre) |  |
-
-<a id="chat"></a>
-
-## 0 · Si tu IA es un chat
-
-Si usas ChatGPT, Gemini, Claude o Copilot en el navegador, tu IA no ve el proyecto:
-empieza la conversación pegándole las reglas. Si tu IA trabaja dentro de tu editor,
-sáltate este paso: ella ya lee `AGENTS.md`.
-
-```text
-Vamos a construir juntos una mascota para una página web. Este proyecto tiene reglas
-y quiero que las sigas en todo lo que hagamos hoy. Te las pego a continuación:
-
-[pega aquí TODO el contenido de AGENTS.md]
-
-Cuando te pida un cambio, dame cada archivo nuevo completo y, de los que ya existen, sólo
-las líneas que cambian, diciéndome en qué archivo y dónde van, salvo que el pedido diga
-otra cosa (por ejemplo, «devuélveme el SVG completo»).
-```
+| [1 · Qué quieres](#idea) | [2 · Su imagen de referencia](#referencia) |
+| [3 · Su hoja de stickers](#hoja) | [4 · Móntala](#montar) |
+| [5 · Dos funciones útiles](#funciones) | [6 · Que lo demuestre](#prueba) |
+| [7 · Sácala y cuéntala](#cuentala) | [8 · Que converse](#conversar) |
+| [Cuando algo sale mal](#rescate) | [9 · Muestra y cierre](#cierre) |
 
 <a id="idea"></a>
 
-## 1 · Inventa tu personaje
+## 1 · Qué quieres
 
-La idea, el nombre y la voz son tuyos. La IA pregunta; tú decides. Al final te deja tres
-cosas: el resumen, su descripción visual (la pegas en el paso 2) y el prompt de su hoja de
-stickers (lo usas en el paso 2, cuando ya tengas su dibujo).
+Decide qué es tu mascota y para qué te acompaña, y elige su estilo. Tiene que ser tuya:
+nada de personajes de series, juegos, películas, marcas o instituciones.
+
+| Estilo | Cómo se ve |
+|---|---|
+| **Sticker kawaii** | formas redondas, colores planos y ojos grandes y brillantes |
+| **Caricatura clásica** | como un dibujo animado de televisión: colores vivos y expresiones exageradas |
+| **Pixel art** | hecha de cuadritos, como un videojuego retro |
+| **Plastilina** | parece modelada a mano, con textura suave y colores alegres |
+| **Lápices de colores** | dibujada a mano, con el trazo del lápiz a la vista |
+| **Juguete de vinilo** | como una figura coleccionable: lisa, brillante y con volumen |
+| **Chibi** | cabeza grande, cuerpo pequeño, muy expresiva |
+
+Todos llevan contorno oscuro, porque así la página puede recortar tus stickers. Evita la acuarela y los colores pastel muy claros: al recortar, los bordes claros se confunden con el fondo blanco.
+
+Conversa con tu IA. Al final te deja su FICHA y sus FRASES: guárdalas, los pasos 2, 3 y 4
+las reutilizan.
 
 ```text
 Quiero inventar la mascota que me va a acompañar mientras [estudio / programo / dibujo / ...].
 Mi idea inicial es: [un animal, un objeto, una planta o un ser inventado; lo que se te ocurra].
+El estilo de dibujo que elegí: [uno de la lista de estilos de la guía].
 No la inventes tú: la mascota es mía. Hazme 5 preguntas, una a la vez, para que yo decida
 cómo es: su forma, sus colores, su personalidad, una manía suya y cómo habla.
-Antes del resumen, pregúntame lo que falte: su nombre y, si no te lo dije, para qué me acompaña.
-Al final, resume mis respuestas en 4 líneas: qué es, su nombre, su personalidad en tres
-palabras y para qué me acompaña.
-Después escribe su descripción visual, para que yo la pegue igual en cada pedido de dibujo.
-Usa sólo lo que yo decidí; si falta un dato, pregúntamelo en vez de inventarlo:
-- Forma: su cuerpo, sus proporciones y sus partes.
-- Colores: el de cada parte y, si cambia de color, cuándo.
-- Lo que se mueve: la parte que se mece (cola, antena, oreja, hoja) y qué indica, si indica algo.
-- Detalle propio: lo que la hace inconfundible.
-- Estilo: simple y tierno, formas redondeadas, colores planos, sin degradados, cuerpo completo.
-Por último, escríbeme el prompt de su hoja de stickers, listo para copiar, en este orden:
-1. Esta frase, tal cual:
-Usa EXACTAMENTE el personaje de la imagen de referencia que adjunto y crea una hoja con
-15 stickers distintos de él.
-2. «El personaje:» y su descripción visual.
-3. 15 stickers numerados, uno por línea, sacados de lo que yo decidí: sus estados, su manía,
-   su personalidad y sus caras feliz, concentrada, arrastrada y dormida.
-4. Estas reglas, copiadas tal cual:
-- Stickers 2D, colores planos, contorno oscuro grueso alrededor de todo el personaje, sin
-  degradados ni sombras.
-- El personaje es IDÉNTICO en los 15: mismo diseño, proporciones y tamaño. Sólo cambian la
-  expresión, la pose y el color cuando un sticker lo pide.
-- Imagen horizontal: 5 columnas × 3 filas, en el orden de la lista, de izquierda a derecha
-  y de arriba abajo.
-- Fondo BLANCO puro (#FFFFFF), liso. Ningún sticker toca a otro ni el borde de la imagen.
-- Cada sticker es UNA SOLA PIEZA: lo que lo acompaña (gotas, líneas de movimiento, objetos)
-  toca su cuerpo.
-- Si el personaje o una parte suya es blanca, píntala blanco hueso para que no se pierda en
-  el fondo.
-- SIN TEXTO: ni nombres, ni números, ni letras.
-- SIN LÍNEAS DE CUADRÍCULA y SIN MARCOS: ni bordes, ni tarjetas, ni contornos de troquel
-  alrededor de cada sticker.
+Antes de terminar, pregúntame lo que falte: su nombre y, si no te lo dije, para qué me acompaña.
+Al final escribe dos bloques con estos títulos exactos, sin negritas ni otros símbolos,
+usando sólo lo que yo decidí:
+
+FICHA
+Nombre: (su nombre)
+Qué es: (una frase)
+Descripción visual: (un solo párrafo: su forma, sus proporciones, el color de cada parte,
+la parte que se mece y el detalle que la hace inconfundible)
+Estilo: (el estilo que elegí)
+Forma de ser: (su personalidad en tres palabras y cómo habla)
+Su manía: (una frase)
+Me acompaña: (para qué)
+
+FRASES (en español, con su voz, de máximo 80 letras; de 2 a 4 por título)
+Saludo:
+- (cuando abro la página)
+Toque:
+- (cuando la toco)
+Ocio:
+- (comentarios espontáneos y útiles: agua, postura, pausas)
+Dormir:
+- (cuando se duerme)
+Despertar:
+- (cuando la despierto)
+Inicio del pomodoro:
+- (al empezar 25 minutos de concentración)
+Fin del pomodoro:
+- (al terminarlos)
+
 Si mi idea se parece a un personaje con dueño (de una serie, un juego, una película, una
 marca o una institución), dímelo y ayúdame a volverla original.
 ```
 
-<details><summary>Así quedaron el resumen y la descripción del ejemplo (Brote)</summary>
+<details><summary>Lo que le dejó el chat a Guisante (ejemplo)</summary>
 
 ```text
-Qué es: un brote de planta, verde.
-Nombre: Brote.
-Personalidad: tranquilo, curioso, paciente.
-Me acompaña mientras estudio: crece cuando termino lo que empiezo.
+FICHA
+Nombre: Guisante
+Qué es: un guisante nerd y alegre que me acompaña a estudiar.
+Descripción visual: un guisante redondo y regordete, verde claro, con la panza de un verde más pálido; en la cabeza, un brote corto con dos hojas redondas que se mece; ojos negros pequeños, mejillas rosadas y brazos y piernas cortitos. Cambia de color según cómo vamos: rojo cuando hay afán y blanco cuando terminamos.
+Estilo: sticker kawaii
+Forma de ser: nerd, alegre y amable; habla corto y suelta datos curiosos.
+Su manía: rebota y da vueltas cuando algo le emociona.
+Me acompaña: a estudiar por pomodoros.
 
-Descripción visual:
-- Forma: cuerpo redondo, más ancho abajo, con una panza ovalada; en la cabeza, un tallo
-  corto y un poco curvo con dos hojas.
-- Colores: cuerpo verde claro, panza verde más pálido, hojas en dos tonos de verde, ojos
-  oscuros con un brillo blanco, mejillas rosadas.
-- Lo que se mueve: el tallo con sus dos hojas, que se mece.
-- Detalle propio: las mejillas rosadas.
-- Estilo: simple y tierno, formas redondeadas, colores planos, sin degradados, cuerpo completo.
+FRASES
+Saludo:
+- ¡Hola! Ya estoy verde y listo.
+- ¡Hola! ¿Qué estudiamos hoy?
+Toque:
+- ¡Ji! Eso me hizo rebotar.
+- Cosquillas en el brote. Gracias.
+Ocio:
+- Un sorbo de agua. Hasta los guisantes la necesitan.
+- Dato nerd: Mendel estudió guisantes durante años. Paciencia.
+Dormir:
+- Brote abajo. Buenas noches.
+- Zzz… sueño con fotosíntesis.
+Despertar:
+- ¡Brote arriba! Ya volví.
+- ¿Me perdí algo? Ponme al día.
+Inicio del pomodoro:
+- 25 minutos. Yo cuido el reloj; tú, la tarea.
+- Empezamos. El celular lejos, ¿sí?
+Fin del pomodoro:
+- ¡Me puse blanco! Terminaste.
+- Pomodoro cumplido. Estoy orgulloso de ti.
 ```
 
 </details>
 
-<a id="dibujo"></a>
+<a id="referencia"></a>
 
-## 2 · Su dibujo
+## 2 · Su imagen de referencia
 
-En `[qué es, colores, rasgos]` pega la descripción visual del paso 1; si no la tienes,
-escribe qué es, sus colores y sus rasgos. Las reglas técnicas no se tocan: el diagnóstico
-las revisa una por una.
+El retrato oficial de tu mascota: la IA lo copia en cada sticker. Abre una IA que genere
+imágenes (por ejemplo ChatGPT o Gemini). Si algo no te convence, pide **un** cambio por
+mensaje. Cuando te guste, descárgala.
 
 ```text
-Necesito el dibujo de mi mascota como SVG para una página web.
-Mi mascota es [qué es, colores, rasgos]. Estilo: simple y tierno, formas redondeadas,
-colores planos.
-Reglas técnicas (son importantes):
-- Un solo <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">, sin width ni height.
-- De frente, ocupando casi todo el cuadro, con la base cerca de abajo (y ≈ 185).
-- Cada ojo dentro de su propio <g class="ojo"> (dos grupos).
-- La boca en una forma rellena con class="boca".
-- El cuerpo dentro de <g class="cuerpo">. Si tiene algo que se pueda mecer (cola,
-  antena, oreja, hoja), ponlo en <g class="mueve">.
-- Sin <script>, sin texto, sin imágenes incrustadas y sin <style>: el color va en el
-  fill de cada forma.
-Devuélveme sólo el código SVG.
+Dibuja a mi mascota según esta ficha:
+[pega tu FICHA del paso 1]
+Cómo la quiero:
+- Una sola imagen, la mascota sola, de frente y de cuerpo entero, en una pose tranquila.
+- En el estilo de la ficha, con un contorno oscuro y grueso alrededor de todo el personaje.
+- Fondo blanco liso, sin escenario, sin sombra en el piso y sin texto.
+Si algo de la ficha no se puede dibujar, pregúntame antes de inventarlo.
 ```
 
-### Su hoja de stickers (5 × 3)
+<a id="hoja"></a>
 
-Cuando tu mascota ya se vea en la página, toma una captura de pantalla de ella: esa es la
-imagen de referencia. Abre una IA que genere imágenes (por ejemplo ChatGPT o Gemini),
-adjunta la captura y pega el prompt de stickers que te dejó el paso 1. Si no lo tienes,
-completa este:
+## 3 · Su hoja de stickers
+
+Adjunta tu imagen de referencia y pega este prompt. Los 7 primeros stickers son sus caras
+en la página, en este orden: normal, ojos cerrados, boca abierta, feliz, dormida,
+concentrada y arrastrada.
 
 ```text
 Usa EXACTAMENTE el personaje de la imagen de referencia que adjunto y crea una hoja con
 15 stickers distintos de él.
-El personaje: [pega la descripción visual del paso 1]
+Su ficha: [pega tu FICHA del paso 1]
 Stickers, en este orden:
-[pega los 15 stickers que te dejó el paso 1, o escribe los tuyos: uno por línea, numerados]
+1. Normal: de frente, en calma, con los ojos abiertos y la boca cerrada.
+2. Igual al 1 (misma pose, mismo tamaño, mismo lugar), pero con los ojos cerrados.
+3. Igual al 1 (misma pose, mismo tamaño, mismo lugar), pero con la boca abierta, hablando.
+4. Feliz, cuando la tocan: [cómo se ve feliz; por ejemplo, ojos en arco y brazos arriba].
+5. Dormida: [cómo duerme; por ejemplo, ojos cerrados y un gorro de dormir].
+6. Concentrada, estudiando: [cómo se concentra; por ejemplo, con gafas y un libro].
+7. Arrastrada, como si la llevaran por el aire, mirando y avanzando hacia la DERECHA: [cómo reacciona].
+8 a 15. [ocho stickers libres, uno por línea: emociones, su manía, lo que le gusta].
 Reglas:
-- Stickers 2D, colores planos, contorno oscuro grueso alrededor de todo el personaje, sin
-  degradados ni sombras.
+- Cada sticker en el estilo de la ficha, con un contorno oscuro y grueso alrededor de todo
+  el personaje y sin sombra en el piso.
 - El personaje es IDÉNTICO en los 15: mismo diseño, proporciones y tamaño. Sólo cambian la
-  expresión, la pose y el color cuando un sticker lo pide.
+  expresión, la pose y lo que pide cada sticker.
+- Los stickers 1, 2 y 3 son la misma imagen con un solo cambio: los ojos en el 2 y la boca
+  en el 3.
 - Imagen horizontal: 5 columnas × 3 filas, en el orden de la lista, de izquierda a derecha
   y de arriba abajo.
 - Fondo BLANCO puro (#FFFFFF), liso. Ningún sticker toca a otro ni el borde de la imagen.
@@ -168,86 +177,57 @@ Reglas:
   alrededor de cada sticker.
 ```
 
-Revisa la hoja antes de usarla: 15 stickers separados, el mismo personaje en todos, sin marcos ni texto. Si sale con marcos, texto o piezas sueltas, pídela de nuevo con el mismo prompt.
+**Revisa la hoja antes de usarla:**
 
-Ejemplos hechos con este prompt para Guisante, un guisante nerd que cambia de color según cómo va el trabajo:
+- [ ] 15 stickers separados, en 5 columnas y 3 filas, sobre fondo blanco.
+- [ ] El mismo personaje en todos: el de tu imagen de referencia.
+- [ ] El 1, el 2 y el 3 son iguales, salvo los ojos (2) y la boca (3).
+- [ ] En el 7 mira hacia la derecha.
+- [ ] Sin marcos, sin texto, sin cuadrícula.
+
+Dos hojas reales de Guisante, hechas con la versión anterior de este prompt (todavía sin las 7 caras en orden: en montar.html sus caras se eligen a mano). Sirven para aprender a revisar una hoja:
 
 ![Hoja de stickers de Guisante hecha con Gemini](ejemplos/hoja-stickers-gemini.jpg)
 
-**Gemini.** Respetó la cuadrícula, el fondo blanco y el personaje, pero dejó sueltas varias líneas de movimiento y signos: no cumplió «una sola pieza». Al recortar, déjalas fuera o pide la hoja de nuevo.
+**Gemini.** Respetó la cuadrícula, el fondo blanco y el personaje, pero dejó sueltas varias líneas de movimiento y signos: no cumplió «una sola pieza». montar.html pega cada pieza suelta al sticker más cercano si está cerca; si no, la deja fuera.
 
 ![Hoja de stickers de Guisante hecha con ChatGPT](ejemplos/hoja-stickers-chatgpt.jpg)
 
 **ChatGPT.** También respetó la cuadrícula, el fondo y el personaje. Dejó sueltos los signos amarillos y varias líneas de movimiento, y en el sticker 10 la cuerda llega hasta el borde de la imagen.
 
-<a id="frases"></a>
+<a id="montar"></a>
 
-## 3 · Sus frases
+## 4 · Móntala
 
-```text
-Mi mascota se llama [nombre]. Es [qué es] y su personalidad es [tres palabras].
-Me acompaña mientras [lo que haces].
-Escribe sus frases en español, cortas (máximo 80 letras), con su voz.
-Devuélvelas como este objeto de JavaScript, con 3 a 5 frases por categoría:
-frases: {
-  saludo: [],          // cuando abro la página
-  toque: [],           // cuando la toco
-  ocio: [],            // comentarios espontáneos y útiles (agua, postura, pausas)
-  dormir: [],          // cuando se duerme
-  despertar: [],       // cuando la despierto
-  pomodoroInicio: [],  // al empezar 25 minutos de concentración
-  pomodoroFin: [],     // al terminarlos
-}
-```
-
-<a id="juntar"></a>
-
-## 4 · Júntalo
-
-Si tu IA trabaja en tu editor:
-
-```text
-Pon este SVG y estas frases en personaje/personaje.js.
-Mantén la estructura del archivo y su última línea.
-```
-
-Si usas un chat: reemplaza tú el `nombre`, la `descripcion`, el bloque `frases` y el SVG
-que va entre las comillas invertidas de `personaje/personaje.js`. Después abre
-`diagnostico.html`: «Tu personaje» y «¿Es tu personaje?» tienen que salir ✅.
-
-<a id="caras"></a>
-
-## 5 · Sus caras
-
-Elige al menos dos estados: `feliz`, `arrastrada`, `concentrada`, `dormida`. Se
-escriben exactamente así.
-
-```text
-Lee AGENTS.md. Quiero que mi mascota cambie de cara según lo que le pasa. En el SVG de
-personaje/personaje.js agrega partes nuevas, sin cambiar las que ya están:
-- feliz (cuando la toco): [cómo se ve]
-- arrastrada (cuando la muevo): [cómo se ve]
-- concentrada (durante el pomodoro): [cómo se ve]
-- dormida (cuando duerme): [cómo se ve]
-Reglas:
-- Una parte que sólo se ve en un estado lleva class="si-<estado>".
-- Una parte que se esconde en ese estado lleva además class="no-<estado>"
-  (por ejemplo, los ojos normales: class="ojo no-feliz").
-- Los estados se escriben exactamente así: feliz, dormida, concentrada, arrastrada.
-- Lo que va encima (gafas sobre los ojos) va después en el SVG.
-- Sin <style>, sin <script>, sin texto. Devuélveme el SVG completo.
-```
-
-Si usas un chat: tu IA no ve tu dibujo. Debajo del prompt pega tu SVG actual completo; si no, te dibuja otra mascota.
-
-¿Se complica? Pide una sola cara: feliz, con los ojos cambiados por dos arcos `^ ^`.
+1. Abre **[montar.html](https://fedgutcor.github.io/tu-mascota-con-ia/montar.html)** y sube tu hoja. Tu hoja no sale de tu
+   computador: se recorta ahí mismo, en tu navegador.
+2. Revisa sus caras: cada cara usa los 7 primeros stickers, en orden. Si tu IA los cambió
+   de lugar, elige el número correcto.
+3. Pega todo lo que te dejó el chat del paso 1 (la FICHA y las FRASES, juntas).
+4. Pulsa **✨ Montar mi mascota**, después **Ver mi mascota**, y descarga tu
+   `personaje.js`: lo usas en los bloques 5 y 7.
 
 <a id="funciones"></a>
 
-## 6 · Dos funciones útiles
+## 5 · Dos funciones útiles
 
-Elige **dos**. Recomendado: Notas o Tareas primero. Después de cada una, revisa su
-lista punto por punto: «parece que sí» no vale.
+Desde aquí tu IA trabaja sobre los archivos. Es más práctico en una app de IA de
+escritorio que abre tu carpeta. Si usas un chat del navegador, empieza pegándole las reglas:
+
+```text
+Vamos a agregarle funciones a mi mascota, una página web. Este proyecto tiene reglas y
+quiero que las sigas en todo lo que hagamos hoy. Te las pego a continuación:
+
+[pega aquí TODO el contenido de AGENTS.md]
+
+Cuando te pida un cambio, dame cada archivo nuevo completo y, de los que ya existen, sólo
+las líneas que cambian, diciéndome en qué archivo y dónde van.
+No me pidas personaje/personaje.js: es muy largo porque lleva las imágenes de mis stickers,
+y para agregar funciones no hace falta.
+```
+
+Elige **dos**. Recomendado: Notas o Tareas primero. Antes de cada una, copia la carpeta.
+Después, revisa su lista punto por punto: «parece que sí» no vale.
 
 ### [Receta 1 · Notas rápidas](recetas/01-notas.md)
 
@@ -434,7 +414,7 @@ Al terminar, dime qué archivos cambiaste y cómo lo pruebo sin esperar 25 minut
 - [ ] Eliges una cara; el resumen dice "Hoy: 1 pomodoro".
 - [ ] Recargas, pulsas **📊 Hoy**: el resumen sigue ahí.
 - [ ] Eliges 😫 en otro pomodoro: la mascota te sugiere descansar.
-- [ ] Revisa en el código que `funciones/pomodoro.js` no cambió (`git diff funciones/pomodoro.js` debe salir vacío).
+- [ ] `funciones/pomodoro.js` no cambió: compáralo con el de tu copia, o pregúntale a tu IA qué archivos tocó.
 
 ### ¿Te sobra tiempo? Inventa tu propia función
 
@@ -458,7 +438,7 @@ Al terminar, dime qué archivos cambiaste y cómo pruebo que funciona.
 
 <a id="prueba"></a>
 
-## 7 · La prueba primero
+## 6 · Que lo demuestre
 
 Dos pedidos, en este orden. Después del primero, `pruebas.html` tiene que salir
 **rojo**: si sale verde, tu IA se saltó la instrucción o la prueba no prueba nada.
@@ -500,29 +480,66 @@ Al terminar, dime qué archivos cambiaste.
 
 - [ ] Después del pedido 1, las pruebas del saludo salían rojas.
 - [ ] Ahora `pruebas.html` sale toda verde, y en "Archivos de pruebas cargados" aparece `saludo.prueba.js`.
-- [ ] La prueba no cambió con el pedido 2: `git diff pruebas/` no muestra nada.
+- [ ] La prueba no cambió con el pedido 2: `pruebas/saludo.prueba.js` es igual al de tu copia.
 - [ ] Recargas `index.html` y te saluda según la hora de tu computador.
 - [ ] **Rómpela a propósito:** en `funciones/saludo.js` cambia el `12` por `13` y recarga `pruebas.html`. Al menos una prueba se pone roja. Si ninguna cambia, a la prueba le falta ese borde. Devuelve el `12`.
 
-<a id="ficha"></a>
+<a id="cuentala"></a>
 
-## 8 · Su ficha
+## 7 · Sácala y cuéntala
 
 ```text
 Lee el proyecto y llena MI-MASCOTA.md siguiendo sus títulos. Usa sólo lo que está en el
-código. Si algo no lo puedes saber leyendo los archivos, escribe [pendiente].
+código y en personaje/personaje.js, sin abrir su bloque de imágenes (el del final).
+Si algo no lo puedes saber leyendo los archivos, escribe [pendiente].
 No llenes la sección "Lo que mi IA hizo mal".
 ```
 
 Después revisa cada frase contra tu mascota: ¿hace eso de verdad? Borra lo inventado.
 La sección «Lo que mi IA hizo mal» la escribes tú.
 
+<a id="conversar"></a>
+
+## 8 · Que converse
+
+- Groq pide tener 18 años o más para usar su servicio. Si eres menor de 18, no crees una cuenta: tu profe te muestra este bloque en una demostración.
+- Tu clave (empieza con gsk_) se crea en https://console.groq.com/keys. En tu mascota, pulsa «🗣️ Conversar», pégala y pulsa «Guardar».
+- Tu clave es como una contraseña: queda sólo en tu navegador. No la pegues en chats, en tu código, en capturas ni en GitHub. En un computador compartido, al terminar pulsa «Olvidar clave».
+- Si no responde con la voz de tu mascota, mejora su «Forma de ser» en la FICHA y vuelve a montarla.
+
 <a id="rescate"></a>
 
-## 9 · Cuando algo sale mal
+## Cuando algo sale mal
 
-Si el cambio rompió todo, primero vuelve atrás con `git restore .` y empieza de nuevo
-desde tu último punto de rescate.
+Si un cambio de código rompió todo, primero vuelve a tu última copia de la carpeta (con Git, pídele a tu app que descarte los cambios) y después pide de nuevo.
+
+### La hoja salió con marcos, texto o cuadrícula
+
+```text
+La hoja tiene [marcos / texto / líneas de cuadrícula]. Hazla de nuevo igual, con estas reglas:
+- SIN TEXTO: ni nombres, ni números, ni letras.
+- SIN LÍNEAS DE CUADRÍCULA y SIN MARCOS: ni bordes, ni tarjetas, ni contornos de troquel
+  alrededor de cada sticker.
+- Fondo BLANCO puro (#FFFFFF), liso.
+```
+
+### El personaje cambia de un sticker a otro
+
+```text
+En los stickers [números] el personaje no es el de la imagen de referencia: [qué cambió].
+Hazla de nuevo con el personaje IDÉNTICO en los 15: mismo diseño, proporciones y tamaño.
+Sólo cambian la expresión, la pose y lo que pide cada sticker.
+```
+
+### montar.html no encuentra los 15 stickers
+
+```text
+En la hoja hay stickers que se tocan entre sí o con el borde, o piezas sueltas. Hazla de
+nuevo igual, con estas reglas:
+- Ningún sticker toca a otro ni el borde de la imagen.
+- Cada sticker es UNA SOLA PIEZA: lo que lo acompaña (gotas, líneas de movimiento, objetos)
+  toca su cuerpo.
+```
 
 ### El diagnóstico sale en rojo (❌)
 
@@ -562,21 +579,6 @@ No toques pruebas/. Cambia sólo el código hasta que la prueba pase.
 Si crees que la prueba está mal, dímelo y explícame por qué antes de cambiar nada.
 ```
 
-### Rehízo tu dibujo al agregarle caras
-
-```text
-Rehiciste mi dibujo y ya no es mi mascota. Parte exactamente de este SVG y sólo
-AGREGA las partes nuevas, sin cambiar ni borrar las que ya están:
-[pega tu SVG]
-```
-
-### El dibujo no sale después de dos intentos
-
-```text
-Hazme la misma mascota, pero sólo con círculos, elipses y dos colores.
-Mantén todas las reglas técnicas que te di antes.
-```
-
 ### El chat te devolvió un archivo cortado
 
 ```text
@@ -586,10 +588,10 @@ y aparte la única línea que tengo que agregar en index.html.
 
 <a id="cierre"></a>
 
-## 10 · Muestra y cierre
+## 9 · Muestra y cierre
 
-Muéstrale tu mascota a dos personas: sus caras, una función y `pruebas.html` en verde.
-Responde en una frase:
+Muéstrale tu mascota a dos personas: sus caras, una conversación y, si la hiciste, una
+función. Responde en una frase:
 
 1. ¿Qué hizo bien tu IA a la primera?
 2. ¿Qué rompió o inventó?

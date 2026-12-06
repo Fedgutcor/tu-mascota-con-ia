@@ -19,12 +19,8 @@ Es la primera receta que habla con un servicio de internet. Lo nuevo:
 
 ## Antes de empezar
 
-Guarda un punto de rescate (dos comandos, uno por línea):
-
-```bash
-git add -A
-git commit -m "antes de clima"
-```
+Guarda un punto de rescate: copia la carpeta de tu mascota entera y ponle un número
+(`mascota-copia-1`, `-2`...). Si tu app de IA usa Git, pídele que guarde un punto.
 
 ## Pídeselo a tu IA
 
@@ -65,7 +61,8 @@ Al terminar, dime qué archivos cambiaste y cómo pruebo los casos de error.
 
 ## Si se rompe
 
-- `git restore .` y borra a mano los archivos nuevos.
+- Vuelve a tu última copia de la carpeta (con Git, descarta los cambios y borra a mano los
+  archivos nuevos).
 - Solución de referencia: `taller/soluciones/clima.js`.
 - Abre la consola del navegador (F12 → Consola). Un error en rojo que dice "CORS" o
   "Failed to fetch" significa que la petición no salió: revisa la dirección y tu internet.

@@ -1,7 +1,8 @@
 # [El nombre de tu mascota]
 
-> La ficha de tu mascota. La llenas en el bloque 5 del taller: tu IA puede hacer un
-> borrador leyendo el código, y tú compruebas cada frase contra la mascota de verdad.
+> Quién es tu mascota, qué sabe hacer y cómo se comprueba. La llenas en el bloque 7 del
+> taller: tu IA puede hacer un borrador leyendo el código, y tú compruebas cada frase
+> contra la mascota de verdad.
 
 ## Quién es
 
