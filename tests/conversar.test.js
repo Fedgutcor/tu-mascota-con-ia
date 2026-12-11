@@ -77,6 +77,18 @@ test("normalizarRecuerdos: limpia, limita, evita duplicados y rechaza valores in
   assert.deepEqual(copia(r), ["Proyecto A", "Recordar pausas"]);
 });
 
+test("extraerNombre: reconoce una presentación explícita", () => {
+  assert.equal(R.extraerNombre("Me llamo Fede", []), "Fede");
+  assert.equal(R.extraerNombre("mi nombre es María", []), "María");
+});
+
+test("extraerNombre: acepta un nombre corto sólo después de que la mascota lo pregunte", () => {
+  const h = [{ role: "assistant", content: "¿Cómo te llamas?" }];
+  assert.equal(R.extraerNombre("Fede", h), "Fede");
+  assert.equal(R.extraerNombre("Fede", [{ role: "assistant", content: "¡Hola!" }]), null);
+  assert.equal(R.extraerNombre("Me gusta la ciencia", h), null);
+});
+
 test("sistema: incorpora recuerdos elegidos por la persona", () => {
   const s = R.sistema(GUISANTE, ["Está trabajando en B34N", "Prefiere respuestas breves"]);
   assert.match(s, /Está trabajando en B34N/);
