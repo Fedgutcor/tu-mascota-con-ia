@@ -45,12 +45,12 @@ Mascota.agregarFuncion({
     // si la mascota acaba de preguntar cómo se llama la persona.
     extraerNombre(texto, historial = []) {
       const t = String(texto || "").trim();
-      const explicito = /^(?:me llamo|mi nombre es|puedes llamarme)\\s+([\\p{L}][\\p{L}'’-]{1,29})[.!]?$/iu.exec(t);
+      const explicito = /^(?:me llamo|mi nombre es|puedes llamarme)\s+([\p{L}][\p{L}'’-]{1,29})[.!]?$/iu.exec(t);
       if (explicito) return explicito[1];
       const anterior = Array.isArray(historial) ? historial[historial.length - 1] : null;
       const pregunto = anterior && anterior.role === "assistant" &&
         /(?:cómo te llamas|cual es tu nombre|cuál es tu nombre|dime tu nombre)/iu.test(anterior.content || "");
-      if (pregunto && /^[\\p{L}][\\p{L}'’-]{1,29}[.!]?$/iu.test(t)) return t.replace(/[.!?]+$/, "");
+      if (pregunto && /^[\p{L}][\p{L}'’-]{1,29}[.!]?$/iu.test(t)) return t.replace(/[.!?]+$/, "");
       return null;
     },
 
