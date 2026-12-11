@@ -23,7 +23,25 @@ Mascota.agregarFuncion({
       return /^gsk_[A-Za-z0-9]{20,}$/.test(String(texto || "").trim());
     },
 
-    sistema(p) {
+    normalizarHistorial(historial, maximo = 100) {
+      if (!Array.isArray(historial)) return [];
+      return historial
+        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+        .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }))
+        .slice(-maximo);
+    },
+
+    normalizarRecuerdos(recuerdos, maximo = 30) {
+      if (!Array.isArray(recuerdos)) return [];
+      const vistos = new Set();
+      return recuerdos
+        .filter((r) => typeof r === "string")
+        .map((r) => r.trim().slice(0, 300))
+        .filter((r) => r && !vistos.has(r.toLocaleLowerCase()) && vistos.add(r.toLocaleLowerCase()))
+        .slice(-maximo);
+    },
+
+    sistema(p, recuerdos = []) {
       const nombre = (p && p.nombre) || "tu mascota";
       const frases = [];
       for (const lista of Object.values((p && p.frases) || {})) {
@@ -34,6 +52,7 @@ Mascota.agregarFuncion({
         p && p.descripcion ? `Qué eres: ${p.descripcion}` : "",
         p && p.personalidad ? `Tu ficha:\n${p.personalidad}` : "",
         frases.length ? `Así suenas (frases tuyas): ${frases.slice(0, 8).map((f) => `«${f}»`).join(" ")}` : "",
+        recuerdos.length ? `Recuerdos importantes que la persona decidió guardar:\n${recuerdos.map((r) => `- ${r}`).join("\n")}\nÚsalos sólo cuando sean relevantes; no inventes recuerdos nuevos.` : "",
         "Reglas:",
         `- Responde siempre en español, en 1 a 3 frases cortas, como hablaría ${nombre}.`,
         "- Sé amable y honesto. Si no sabes algo, dilo.",
@@ -54,10 +73,10 @@ Mascota.agregarFuncion({
       return r;
     },
 
-    armarPedido(historial, personaje) {
+    armarPedido(historial, personaje, recuerdos = []) {
       return {
         model: this.MODELO,
-        messages: [{ role: "system", content: this.sistema(personaje) }, ...this.recortarHistorial(historial)],
+        messages: [{ role: "system", content: this.sistema(personaje, this.normalizarRecuerdos(recuerdos)) }, ...this.recortarHistorial(historial)],
         // gpt-oss piensa antes de responder: poco, y sin mandarnos lo que pensó.
         reasoning_effort: "low",
         include_reasoning: false,
@@ -101,7 +120,7 @@ Mascota.agregarFuncion({
 
     // Todo el viaje: arma el pedido, lo manda y traduce la respuesta. `fetch` llega
     // como parámetro para poder probarlo sin internet.
-    async conversar({ historial, personaje, clave, fetch: pedir, esperaMs = 30000 }) {
+    async conversar({ historial, personaje, recuerdos = [], clave, fetch: pedir, esperaMs = 30000 }) {
       const k = String(clave || "").trim();
       if (!this.claveValida(k)) return { ok: false, estado: 0, mensaje: "Falta tu clave de Groq (empieza con gsk_)." };
       const control = typeof AbortController === "function" ? new AbortController() : null;
@@ -111,7 +130,7 @@ Mascota.agregarFuncion({
         respuesta = await pedir(this.URL, {
           method: "POST",
           headers: { Authorization: `Bearer ${k}`, "Content-Type": "application/json" },
-          body: JSON.stringify(this.armarPedido(historial, personaje)),
+          body: JSON.stringify(this.armarPedido(historial, personaje, recuerdos)),
           signal: control ? control.signal : undefined,
         });
       } catch (e) {
@@ -134,7 +153,8 @@ Mascota.agregarFuncion({
   iniciar(M, reglas) {
     const P = M.personaje || (typeof PERSONAJE !== "undefined" ? PERSONAJE : { nombre: M.nombre });
     const LLAVE = "mascota:clave-groq";
-    let historial = [];
+    let historial = reglas.normalizarHistorial(M.leer("conversacion", []));
+    let recuerdos = reglas.normalizarRecuerdos(M.leer("recuerdos", []));
 
     const estilo = document.createElement("style");
     estilo.textContent = `
@@ -152,6 +172,10 @@ Mascota.agregarFuncion({
       .conversar .mensajes .ella { align-self: flex-start; border: 2px solid var(--borde); }
       .conversar .mensajes .pensando { align-self: flex-start; color: var(--tinta-suave); }
       .conversar .mensajes .error { align-self: stretch; max-width: none; }
+      .conversar .memoria { border-top: 1px solid var(--borde); margin-top: .8rem; padding-top: .7rem; }
+      .conversar .recuerdos { padding-left: 1.2rem; }
+      .conversar .recuerdos li { margin: .35rem 0; overflow-wrap: anywhere; }
+      .conversar .recuerdos button { margin-left: .35rem; }
     `;
     document.head.append(estilo);
 
@@ -199,7 +223,20 @@ Mascota.agregarFuncion({
     filaAcciones.append(borrarB, olvidarB);
     vistaChat.append(mensajes, formChat, filaAcciones);
 
-    panel.cuerpo.append(vistaClave, vistaChat);
+    // ── Recuerdos elegidos por la persona ───────────────────────────────────
+    const vistaMemoria = crear("section", { className: "memoria" });
+    const tituloMemoria = crear("h3", { textContent: "🧠 Memoria de B34N" });
+    const ayudaMemoria = crear("p", { className: "nota", textContent: "Guarda datos útiles sobre tus proyectos, preferencias y objetivos. B34N los tendrá en cuenta al conversar." });
+    const formMemoria = crear("form", { className: "fila" });
+    const entradaMemoria = crear("input", { type: "text", placeholder: "Ej.: Estoy trabajando en el proyecto X…", maxLength: 300 });
+    entradaMemoria.setAttribute("aria-label", "Nuevo recuerdo");
+    const guardarMemoriaB = crear("button", { type: "submit", textContent: "Guardar recuerdo" });
+    formMemoria.append(entradaMemoria, guardarMemoriaB);
+    const listaRecuerdos = crear("ul", { className: "recuerdos" });
+    const vaciarMemoriaB = crear("button", { type: "button", className: "secundario", textContent: "Borrar todos los recuerdos" });
+    vistaMemoria.append(tituloMemoria, ayudaMemoria, formMemoria, listaRecuerdos, vaciarMemoriaB);
+
+    panel.cuerpo.append(vistaClave, vistaChat, vistaMemoria);
 
     // ── La clave: sessionStorage por defecto, localStorage si pides recordarla ─
     function leerClave() {
@@ -252,6 +289,11 @@ Mascota.agregarFuncion({
       entrada.focus();
     });
 
+    function guardarHistorial() {
+      historial = reglas.normalizarHistorial(historial, 100);
+      M.guardar("conversacion", historial);
+    }
+
     function pintar(quien, texto) {
       const li = crear("li", { className: quien, textContent: texto });
       mensajes.append(li);
@@ -259,24 +301,69 @@ Mascota.agregarFuncion({
       return li;
     }
 
+    function pintarHistorial() {
+      mensajes.replaceChildren();
+      for (const m of historial) pintar(m.role === "user" ? "tu" : "ella", m.content);
+    }
+
+    function pintarRecuerdos() {
+      listaRecuerdos.replaceChildren();
+      if (!recuerdos.length) {
+        listaRecuerdos.append(crear("li", { className: "nota", textContent: "Todavía no hay recuerdos guardados." }));
+        return;
+      }
+      recuerdos.forEach((recuerdo, i) => {
+        const li = crear("li");
+        li.append(document.createTextNode(recuerdo));
+        const quitar = crear("button", { type: "button", className: "secundario", textContent: "Quitar" });
+        quitar.addEventListener("click", () => {
+          recuerdos.splice(i, 1);
+          M.guardar("recuerdos", recuerdos);
+          pintarRecuerdos();
+        });
+        li.append(quitar);
+        listaRecuerdos.append(li);
+      });
+    }
+
+    formMemoria.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const texto = entradaMemoria.value.trim();
+      if (!texto) return;
+      recuerdos = reglas.normalizarRecuerdos([...recuerdos, texto]);
+      M.guardar("recuerdos", recuerdos);
+      entradaMemoria.value = "";
+      pintarRecuerdos();
+      M.decir("¡Recuerdo archivado! ¡La ciencia no olvida!");
+    });
+
+    vaciarMemoriaB.addEventListener("click", () => {
+      recuerdos = [];
+      M.guardar("recuerdos", recuerdos);
+      pintarRecuerdos();
+    });
+
     formChat.addEventListener("submit", async (e) => {
       e.preventDefault();
       const texto = entrada.value.trim();
       if (!texto || enviarB.disabled) return;
       entrada.value = "";
       historial.push({ role: "user", content: texto });
+      guardarHistorial();
       pintar("tu", texto);
       entrada.disabled = enviarB.disabled = true;
       const pensando = pintar("pensando", `${M.nombre} está pensando…`);
-      const r = await reglas.conversar({ historial, personaje: P, clave: leerClave(), fetch: window.fetch.bind(window) });
+      const r = await reglas.conversar({ historial, personaje: P, recuerdos, clave: leerClave(), fetch: window.fetch.bind(window) });
       pensando.remove();
       entrada.disabled = enviarB.disabled = false;
       if (r.ok) {
         historial.push({ role: "assistant", content: r.texto });
+        guardarHistorial();
         pintar("ella", r.texto);
         M.decir(r.texto);
       } else {
         historial.pop();
+        guardarHistorial();
         entrada.value = texto; // para reintentar sin volver a escribir
         pintar("error", r.mensaje);
         if (r.estado === 401) {
@@ -292,6 +379,7 @@ Mascota.agregarFuncion({
 
     borrarB.addEventListener("click", () => {
       historial = [];
+      guardarHistorial();
       mensajes.replaceChildren();
       entrada.focus();
     });
@@ -309,6 +397,8 @@ Mascota.agregarFuncion({
         if (!panel.elemento.hidden) (vistaChat.hidden ? campoClave : entrada).focus();
       },
     });
+    pintarHistorial();
+    pintarRecuerdos();
     mostrar();
   },
 });
