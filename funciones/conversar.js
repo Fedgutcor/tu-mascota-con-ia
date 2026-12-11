@@ -41,6 +41,19 @@ Mascota.agregarFuncion({
         .slice(-maximo);
     },
 
+    // Reconoce sólo presentaciones claras; una respuesta breve se acepta únicamente
+    // si la mascota acaba de preguntar cómo se llama la persona.
+    extraerNombre(texto, historial = []) {
+      const t = String(texto || "").trim();
+      const explicito = /^(?:me llamo|mi nombre es|puedes llamarme)\\s+([\\p{L}][\\p{L}'’-]{1,29})[.!]?$/iu.exec(t);
+      if (explicito) return explicito[1];
+      const anterior = Array.isArray(historial) ? historial[historial.length - 1] : null;
+      const pregunto = anterior && anterior.role === "assistant" &&
+        /(?:cómo te llamas|cual es tu nombre|cuál es tu nombre|dime tu nombre)/iu.test(anterior.content || "");
+      if (pregunto && /^[\\p{L}][\\p{L}'’-]{1,29}[.!]?$/iu.test(t)) return t.replace(/[.!?]+$/, "");
+      return null;
+    },
+
     sistema(p, recuerdos = []) {
       const nombre = (p && p.nombre) || "tu mascota";
       const frases = [];
@@ -349,6 +362,15 @@ Mascota.agregarFuncion({
       const texto = entrada.value.trim();
       if (!texto || enviarB.disabled) return;
       entrada.value = "";
+      const nombreDetectado = reglas.extraerNombre(texto, historial);
+      if (nombreDetectado) {
+        recuerdos = reglas.normalizarRecuerdos([
+          ...recuerdos.filter((r) => !/^el nombre de mi humano es /i.test(r)),
+          `El nombre de mi humano es ${nombreDetectado}.`,
+        ]);
+        M.guardar("recuerdos", recuerdos);
+        pintarRecuerdos();
+      }
       historial.push({ role: "user", content: texto });
       guardarHistorial();
       pintar("tu", texto);
