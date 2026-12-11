@@ -49,7 +49,7 @@ Mascota.agregarFuncion({
       if (explicito) return explicito[1];
       const anterior = Array.isArray(historial) ? historial[historial.length - 1] : null;
       const pregunto = anterior && anterior.role === "assistant" &&
-        /(?:cómo te llamas|cual es tu nombre|cuál es tu nombre|dime tu nombre)/iu.test(anterior.content || "");
+        /(?:cómo te llamas|cual es tu nombre|cuál es tu nombre|dime tu nombre|recuérdame tu nombre|si me lo recuerdas)/iu.test(anterior.content || "");
       if (pregunto && /^[\p{L}][\p{L}'’-]{1,29}[.!]?$/iu.test(t)) return t.replace(/[.!?]+$/, "");
       return null;
     },
