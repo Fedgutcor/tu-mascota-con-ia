@@ -62,6 +62,28 @@ test("sistema: sin ficha también funciona", () => {
   assert.doesNotMatch(s, /undefined/);
 });
 
+test("normalizarHistorial: conserva sólo mensajes válidos y limita el tamaño", () => {
+  const h = R.normalizarHistorial([
+    { role: "user", content: "hola" },
+    { role: "system", content: "no guardar" },
+    { role: "assistant", content: "¡Buenas!" },
+    null,
+  ], 1);
+  assert.deepEqual(copia(h), [{ role: "assistant", content: "¡Buenas!" }]);
+});
+
+test("normalizarRecuerdos: limpia, limita, evita duplicados y rechaza valores inválidos", () => {
+  const r = R.normalizarRecuerdos(["  Proyecto A  ", "Proyecto A", "", 42, "Recordar pausas"]);
+  assert.deepEqual(copia(r), ["Proyecto A", "Recordar pausas"]);
+});
+
+test("sistema: incorpora recuerdos elegidos por la persona", () => {
+  const s = R.sistema(GUISANTE, ["Está trabajando en B34N", "Prefiere respuestas breves"]);
+  assert.match(s, /Está trabajando en B34N/);
+  assert.match(s, /Prefiere respuestas breves/);
+  assert.match(s, /no inventes recuerdos nuevos/i);
+});
+
 test("recortarHistorial: se queda con los últimos mensajes y empieza por la persona", () => {
   const h = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
   const r = R.recortarHistorial(h, 9);
@@ -90,6 +112,11 @@ test("conversar: pide a Groq por https con la clave en la cabecera, nunca en el 
   assert.equal(opciones.method, "POST");
   assert.equal(opciones.headers.Authorization, `Bearer ${CLAVE}`);
   assert.ok(!opciones.body.includes("gsk_"), "la clave viajó en el cuerpo del pedido");
+});
+
+test("armarPedido: incluye recuerdos guardados en el contexto del personaje", () => {
+  const p = copia(R.armarPedido([{ role: "user", content: "¿Qué recuerdas?" }], GUISANTE, ["Estoy estudiando IA"]));
+  assert.match(p.messages[0].content, /Estoy estudiando IA/);
 });
 
 test("conversar: una respuesta vacía es un error, no un silencio", async () => {
