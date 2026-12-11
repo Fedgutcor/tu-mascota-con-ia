@@ -85,6 +85,7 @@ test("extraerNombre: reconoce una presentación explícita", () => {
 test("extraerNombre: acepta un nombre corto sólo después de que la mascota lo pregunte", () => {
   const h = [{ role: "assistant", content: "¿Cómo te llamas?" }];
   assert.equal(R.extraerNombre("Fede", h), "Fede");
+  assert.equal(R.extraerNombre("Fede", [{ role: "assistant", content: "Si me lo recuerdas, lo anotaré en mi memoria." }]), "Fede");
   assert.equal(R.extraerNombre("Fede", [{ role: "assistant", content: "¡Hola!" }]), null);
   assert.equal(R.extraerNombre("Me gusta la ciencia", h), null);
 });
