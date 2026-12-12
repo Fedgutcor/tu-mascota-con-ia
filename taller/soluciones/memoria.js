@@ -162,6 +162,7 @@
         .memoria-formulario input { flex: 1; min-width: 0; font: inherit; padding: .4em .6em; border-radius: 10px; border: 2px solid var(--borde); background: transparent; color: inherit; }
         .memoria-lista { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; max-height: 40vh; overflow: auto; }
         .memoria-lista li { display: flex; justify-content: space-between; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+        .memoria-lista li button { flex: none; overflow-wrap: normal; white-space: nowrap; }
       `;
       document.head.append(estilo);
     },
