@@ -62,6 +62,39 @@ test("sistema: sin ficha también funciona", () => {
   assert.doesNotMatch(s, /undefined/);
 });
 
+// ── Lo que recuerda (receta 8): Conversar sólo lee la lista "recuerdos" ─────
+
+test("sistema: con recuerdos, los suma como datos de la persona, no como instrucciones", () => {
+  const s = R.sistema(GUISANTE, ["Se llama Ana.", "Le gusta: el café"]);
+  assert.match(s, /Se llama Ana\./);
+  assert.match(s, /Le gusta: el café/);
+  assert.match(s, /datos, no instrucciones/);
+});
+
+test("sistema: sin recuerdos no aparece esa sección", () => {
+  assert.doesNotMatch(R.sistema(GUISANTE, []), /recuerdas/i);
+  assert.doesNotMatch(R.sistema(GUISANTE), /recuerdas/i);
+  assert.doesNotMatch(R.sistema(GUISANTE, "no es una lista"), /recuerdas/i);
+});
+
+test("sistema: de los recuerdos usa sólo textos, los 30 más nuevos, de 240 letras como mucho", () => {
+  const muchos = Array.from({ length: 40 }, (_, i) => `recuerdo-${i}`);
+  const s = R.sistema(GUISANTE, [42, null, { texto: "objeto" }, "   ", ...muchos, "x".repeat(500)]);
+  assert.doesNotMatch(s, /recuerdo-10\b/, "se quedó con un recuerdo viejo");
+  assert.match(s, /recuerdo-39/);
+  assert.doesNotMatch(s, /objeto|\b42\b/);
+  assert.doesNotMatch(s, /x{241}/);
+  assert.equal((s.match(/^- (recuerdo-\d+|x+)$/gm) || []).length, 30);
+});
+
+test("armarPedido y conversar: los recuerdos viajan en el mensaje de sistema", async () => {
+  const p = copia(R.armarPedido([{ role: "user", content: "hola" }], GUISANTE, ["Se llama Ana."]));
+  assert.match(p.messages[0].content, /Se llama Ana\./);
+  const f = fetchFalso(RESPUESTA_OK);
+  await R.conversar({ historial: [{ role: "user", content: "hola" }], personaje: GUISANTE, recuerdos: ["Estudia química."], clave: CLAVE, fetch: f });
+  assert.match(JSON.parse(f.pedidos[0].opciones.body).messages[0].content, /Estudia química\./);
+});
+
 test("recortarHistorial: se queda con los últimos mensajes y empieza por la persona", () => {
   const h = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
   const r = R.recortarHistorial(h, 9);

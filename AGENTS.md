@@ -17,6 +17,11 @@ mascota/mascota.js      dibujo, arrastre, burbuja, sueño y la API window.Mascot
 mascota/mascota.css     aspecto y animaciones
 funciones/*.js          una función por archivo (pomodoro.js es el ejemplo)
 funciones/conversar.js  el chat con la IA de Groq (la única que usa una clave)
+funciones/respaldo.js   descarga y carga la mascota con sus datos (nunca la clave)
+funciones/instalar.js   en la página publicada (https), la deja instalar como app
+manifest.webmanifest    nombre e ícono de la app instalada (icono.svg)
+sw.js                   copia de los archivos para abrir la app sin internet
+escritorio/             OPCIONAL: la mascota libre sobre el escritorio, con Electron (LEEME.md)
 montar.html             recorta la hoja de stickers y monta el personaje
 mascota/montaje.js      lógica pura del recorte y del montaje (tests/montaje.test.js)
 diagnostico.html        revisa el personaje y lo que puede el navegador
@@ -31,6 +36,9 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 ## Reglas que no se negocian
 
 1. **Sin frameworks, sin npm, sin CDN.** Todo en archivos locales del proyecto.
+   La única excepción es `escritorio/` (la mascota de escritorio, con Electron): tiene su
+   propio `package.json` y es opcional. La página nunca depende de esa carpeta, y no se
+   agrega npm en ningún otro lugar.
 2. **Tiene que funcionar con doble clic** (`file://`). Por eso:
    - nada de `<script type="module">`, `import` ni `export`;
    - nada de `fetch` a archivos locales: los datos van en archivos `.js`, no `.json`;
@@ -57,7 +65,10 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
    | escuchar o avisar eventos | `M.en("evento", fn)`, `M.emitir("evento", dato)` |
 
    Eventos que ya existen: `dice` (texto), `toque`, `duerme`, `despierta`,
-   `pomodoro:inicio`, `pomodoro:fin` (`{ minutos }`).
+   `pomodoro:inicio`, `pomodoro:fin` (`{ minutos }`) y `conversacion:mensaje`
+   (`{ texto }`: lo que la persona le acaba de escribir en Conversar).
+   Conversar lee `M.leer("recuerdos", [])`, una lista de textos cortos, y los manda a
+   Groq como lo que la mascota sabe de la persona: quien llene esa lista le da memoria.
 6. **Lo que escribe la persona se muestra con `textContent`, nunca con `innerHTML`.**
 7. **Sin claves ni secretos en el código.** Esta página se puede publicar. La clave de
    Groq no va en ningún archivo: la escribe la persona en el panel de conversar.

@@ -18,7 +18,7 @@ const listar = (dir, ext) =>
 
 // Cuántas recetas trae el taller. Si una desaparece, esta prueba lo nota
 // (una lista vacía también "pasaría" todas las demás comprobaciones).
-const RECETAS_MINIMAS = 7;
+const RECETAS_MINIMAS = 8;
 
 test("el personaje de personaje/personaje.js es válido", () => {
   const personaje = require("../personaje/personaje.js");

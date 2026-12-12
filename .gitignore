@@ -6,3 +6,7 @@ herramientas/aceptacion/resultados/
 *.key
 *.pem
 *.p12
+
+# Mascota de escritorio: lo instala npm install, no se versiona.
+escritorio/node_modules/
+escritorio/dist/

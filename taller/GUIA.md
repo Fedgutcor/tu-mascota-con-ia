@@ -216,7 +216,9 @@ con lo que cumplieron y lo que no.
   las filas «Tu personaje», «¿Es tu personaje?» y «Sus caras» salen ✅.
 
 Tu mascota queda guardada **en este navegador**. En otro navegador u otro computador,
-vuelve a montarla, o usa tu `personaje.js` (bloque 7).
+vuelve a montarla, usa tu `personaje.js` (bloque 7) o llévatela con **💾 Respaldo**:
+**⬇️ Descargar mi mascota** baja un archivo con ella y sus datos, y en el otro navegador
+**⬆️ Cargar un respaldo** la trae. El respaldo nunca lleva tu clave de Groq.
 
 ## Pausa (10 min)
 
@@ -278,6 +280,7 @@ funciona.
 | [4 · Voz](recetas/04-voz.md) | dice en voz alta lo que escribe en la burbuja | fácil | todos |
 | [5 · Clima](recetas/05-clima.md) | te cuenta el clima de tu ciudad y qué llevar | media | todos, con internet |
 | [6 · ¿Cómo quedaste?](recetas/06-energia.md) | al terminar un pomodoro te pregunta tu energía y lleva la racha del día | media | todos |
+| [8 · Memoria](recetas/08-memoria.md) | recuerda lo que le cuentas y lo usa al conversar | difícil | todos |
 
 Para cada una:
 
@@ -305,9 +308,15 @@ pides **antes** que el código: así la prueba dice lo que tú quieres, no lo qu
 
 ## 7 · Sácala y cuéntala (10 min)
 
-**a. Sácala de la pestaña (3 min).** En Chrome, Edge o Firefox reciente pulsa **🪟 Flotar**:
-tu mascota queda en una ventanita encima de todo. En Safari no existe; el título de la
-pestaña igual te muestra el pomodoro.
+**a. Sácala de la pestaña (3 min).** Elige uno de dos caminos:
+
+- **🪟 Flotar** (Chrome, Edge o Firefox reciente): tu mascota queda en una ventanita encima
+  de todo.
+- **📲 Instalar** (Chrome o Edge): abre [tu mascota publicada](https://fedgutcor.github.io/tu-mascota-con-ia/)
+  en el navegador donde la montaste y pulsa **📲 Instalar**. Queda como una app, con su
+  ventana y su ícono. El botón sólo aparece en una página publicada, nunca con doble clic.
+
+En Safari no hay ninguno de los dos; el título de la pestaña igual te muestra el pomodoro.
 
 **b. Cuéntala (7 min).** `MI-MASCOTA.md` cuenta quién es tu mascota, qué sabe hacer y cómo se
 comprueba. Pídele un borrador a tu IA:
@@ -374,6 +383,11 @@ función. Responde en una frase cada pregunta:
 
 ## Para seguir en casa
 
+- **Que te recuerde**: la [receta 8 · Memoria](recetas/08-memoria.md) le enseña a guardar lo
+  que le cuentas y a usarlo cuando conversa. Necesita el bloque 8.
+- **Tu mascota en el escritorio**: libre sobre tu pantalla, sin ventana alrededor y siempre
+  encima ([escritorio/LEEME.md](../escritorio/LEEME.md)). Necesita Node.js; tus datos los
+  llevas con **💾 Respaldo**.
 - Las otras recetas y la sección **«Para ir más allá»** de cada una.
 - Inventa una función tuya: escribe primero la lista «cómo sé que funciona» y después
   pídesela a tu IA ([PROMPTS.md](PROMPTS.md#funciones) trae el prompt).

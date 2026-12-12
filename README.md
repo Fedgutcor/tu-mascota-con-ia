@@ -41,6 +41,8 @@ taller: los puntos de rescate se pueden hacer copiando la carpeta.
 | **Sueño** | se duerme tras 10 minutos sin actividad (2 de noche); la despiertas tocándola |
 | **Pomodoro** | 25 minutos con cuenta en el título de la pestaña; sobrevive a recargar |
 | **Flotar** | ventanita encima de todo (Chrome, Edge y Firefox recientes) |
+| **Instalar** | desde la página publicada, queda como una app con su ícono (Chrome y Edge) |
+| **Respaldo** | descarga tu mascota con sus notas y su memoria, y la carga en otro navegador (nunca lleva tu clave) |
 | **Conversar** | habla contigo con su personalidad, usando la IA gratis de Groq y tu propia clave (Groq pide 18 años o más) |
 | **Control** | silencio, cuánto habla sola, posición recordada, teclado, menos movimiento si tu sistema lo pide |
 
@@ -48,11 +50,14 @@ Las funciones nuevas se agregan como archivos en `funciones/`. Ideas con su rece
 [`taller/recetas/`](taller/recetas/). Quién es tu mascota y qué sabe hacer se cuenta en
 [`MI-MASCOTA.md`](MI-MASCOTA.md).
 
-**Un ejemplo con más funciones:** [Palta](https://github.com/Fedgutcor/mascota-palta) es
-esta plantilla con 🧠 **Memoria** (`funciones/memoria.js`): aprende de lo que le cuentas al
-conversar y te deja corregir y borrar lo que recuerda, sin otra API. Míralo para inspirarte
-y pruébala en [su página](https://fedgutcor.github.io/mascota-palta/); tu mascota empieza
-igual desde esta plantilla.
+**Que te recuerde:** la [receta 8](taller/recetas/08-memoria.md) le da 🧠 **Memoria**:
+aprende de lo que le cuentas, te deja corregir y borrar lo que recuerda, y Conversar lo usa
+sin otra API. [Palta](https://github.com/Fedgutcor/mascota-palta) es esta plantilla con su
+propia versión ya hecha: pruébala en [su página](https://fedgutcor.github.io/mascota-palta/).
+
+**En tu escritorio (opcional):** [`escritorio/`](escritorio/LEEME.md) la saca del navegador
+y la deja libre sobre tu pantalla, siempre encima. Necesita Node.js y Electron; la página
+no depende de esa carpeta.
 
 ## Para tu asistente de IA
 

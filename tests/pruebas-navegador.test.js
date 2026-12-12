@@ -111,6 +111,25 @@ test("la prueba de la receta 7 se pone roja si el borde de las 12 se corre a las
   assert.match(r.detalles.filter((d) => !d.ok).map((d) => d.mensaje).join("\n"), /Buenas tardes/);
 });
 
+// ── La receta 8: su solución pasa su prueba, y la prueba muerde ─────────────
+
+test("la solución de la receta 8 (memoria) pasa su propia prueba", async () => {
+  const ctx = cargar(["pruebas/probador.js", "taller/soluciones/memoria.js", "taller/soluciones/memoria.prueba.js"]);
+  const r = copia(await ctx.Pruebas.correr());
+  assert.equal(r.ok, true, r.detalles.filter((d) => !d.ok).map((d) => `${d.nombre}: ${d.mensaje}`).join("\n"));
+  assert.equal(r.total, 9);
+});
+
+test("la prueba de la receta 8 se pone roja si la memoria deja de filtrar contraseñas", async () => {
+  const solucion = leer("taller/soluciones/memoria.js");
+  const rota = solucion.replace("return SECRETO.test(", "return false && SECRETO.test(");
+  assert.notEqual(rota, solucion, "la mutación no encontró el filtro de secretos en la solución");
+  const ctx = cargar(["pruebas/probador.js"], rota, leer("taller/soluciones/memoria.prueba.js"));
+  const r = copia(await ctx.Pruebas.correr());
+  assert.equal(r.ok, false);
+  assert.match(r.detalles.filter((d) => !d.ok).map((d) => d.nombre).join("\n"), /contraseñas/);
+});
+
 test("dos archivos que declaran la misma variable suelta chocan (por eso todo va dentro de prueba)", () => {
   assert.throws(() => cargar(["pruebas/probador.js"], "const saludo = 1;", "const saludo = 2;"), /already been declared/);
 });

@@ -1,0 +1,14 @@
+{
+  "name": "Mi mascota",
+  "short_name": "Mascota",
+  "description": "Tu mascota con IA: te acompaña mientras estudias o trabajas.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f7",
+  "theme_color": "#2f7d5b",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
